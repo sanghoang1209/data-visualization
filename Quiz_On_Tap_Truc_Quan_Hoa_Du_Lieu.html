@@ -6,53 +6,56 @@
 <title>Đấu Trường Cao Bồi & Quiz Trực Quan Hóa Dữ Liệu (120 Câu)</title>
 <style>
   :root {
-    --bg: #f1f5f9;
-    --surface: #ffffff;
-    --surface-2: #f8fafc;
-    --text: #0f172a;
-    --text-muted: #475569;
-    --border: #cbd5e1;
-    --primary: #1e3a8a;
-    --primary-hover: #1d4ed8;
-    --accent: #0284c7;
-    --accent-soft: #e0f2fe;
-    --success: #059669;
-    --success-soft: #d1fae5;
-    --danger: #dc2626;
+    --bg: #f3e6cf;
+    --bg-pattern: radial-gradient(circle at 20% 10%, rgba(217, 119, 6, 0.12), transparent 45%), radial-gradient(circle at 80% 90%, rgba(153, 27, 27, 0.08), transparent 45%);
+    --surface: #fffaf0;
+    --surface-2: #f8edd9;
+    --text: #29180d;
+    --text-muted: #6b4423;
+    --border: #c9a77c;
+    --primary: #8b2615;
+    --primary-hover: #701a0c;
+    --accent: #b45309;
+    --accent-soft: #fde68a;
+    --success: #15803d;
+    --success-soft: #dcfce7;
+    --danger: #b91c1c;
     --danger-soft: #fee2e2;
-    --warn: #d97706;
+    --warn: #b45309;
     --warn-soft: #fef3c7;
-    --cowboy: #92400e;
-    --cowboy-soft: #fef3c7;
-    --shadow: 0 4px 20px rgba(15, 23, 42, 0.08);
-    --radius: 12px;
+    --cowboy: #78350f;
+    --cowboy-soft: #fde68a;
+    --shadow: 0 6px 22px rgba(74, 38, 12, 0.14);
+    --radius: 14px;
   }
   [data-theme="dark"] {
-    --bg: #0f172a;
-    --surface: #1e293b;
-    --surface-2: #273549;
-    --text: #f1f5f9;
-    --text-muted: #94a3b8;
-    --border: #334155;
-    --primary: #60a5fa;
-    --primary-hover: #3b82f6;
-    --accent: #38bdf8;
-    --accent-soft: rgba(56, 189, 248, 0.15);
-    --success: #34d399;
-    --success-soft: rgba(16, 185, 129, 0.18);
+    --bg: #160f0a;
+    --bg-pattern: radial-gradient(circle at 20% 10%, rgba(217, 119, 6, 0.12), transparent 45%), radial-gradient(circle at 80% 90%, rgba(185, 28, 28, 0.1), transparent 45%);
+    --surface: #241911;
+    --surface-2: #312217;
+    --text: #fef3c7;
+    --text-muted: #d6b287;
+    --border: #5c3d24;
+    --primary: #f59e0b;
+    --primary-hover: #d97706;
+    --accent: #fbbf24;
+    --accent-soft: rgba(245, 158, 11, 0.18);
+    --success: #4ade80;
+    --success-soft: rgba(22, 163, 74, 0.2);
     --danger: #f87171;
-    --danger-soft: rgba(239, 68, 68, 0.18);
+    --danger-soft: rgba(220, 38, 38, 0.22);
     --warn: #fbbf24;
-    --warn-soft: rgba(245, 158, 11, 0.18);
-    --cowboy: #fbbf24;
-    --cowboy-soft: rgba(217, 119, 6, 0.22);
-    --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+    --warn-soft: rgba(217, 119, 6, 0.22);
+    --cowboy: #fde68a;
+    --cowboy-soft: rgba(217, 119, 6, 0.25);
+    --shadow: 0 6px 28px rgba(0, 0, 0, 0.5);
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    background: var(--bg);
+    background-color: var(--bg);
+    background-image: var(--bg-pattern);
     color: var(--text);
     line-height: 1.55;
     min-height: 100vh;
@@ -63,28 +66,34 @@
   .topbar {
     display: flex; align-items: center; justify-content: space-between;
     gap: 12px; margin-bottom: 16px; flex-wrap: wrap;
+    padding: 12px 18px; border-radius: var(--radius);
+    background: var(--surface); border: 2px solid var(--border);
+    box-shadow: var(--shadow);
   }
-  .brand h1 { font-size: 1.32rem; color: var(--primary); font-weight: 800; }
-  .brand p { font-size: 0.84rem; color: var(--text-muted); }
+  .brand h1 {
+    font-family: Georgia, "Palatino Linotype", "Times New Roman", serif;
+    font-size: 1.42rem; color: var(--primary); font-weight: 900; letter-spacing: 0.4px;
+  }
+  .brand p { font-size: 0.84rem; color: var(--text-muted); font-weight: 600; }
   .topbar-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 
   .btn {
-    border: 1px solid var(--border);
-    background: var(--surface);
+    border: 1.5px solid var(--border);
+    background: var(--surface-2);
     color: var(--text);
     padding: 8px 14px;
-    border-radius: 8px;
+    border-radius: 9px;
     font-size: 0.88rem;
-    font-weight: 600;
+    font-weight: 700;
     cursor: pointer;
     transition: all 0.15s ease;
     display: inline-flex; align-items: center; gap: 6px;
   }
-  .btn:hover:not(:disabled) { border-color: var(--accent); transform: translateY(-1px); }
+  .btn:hover:not(:disabled) { border-color: var(--accent); transform: translateY(-1px); box-shadow: 0 3px 10px rgba(0,0,0,0.12); }
   .btn:disabled { opacity: 0.45; cursor: not-allowed; }
-  .btn-primary { background: var(--primary); color: #ffffff; border-color: var(--primary); }
-  [data-theme="dark"] .btn-primary { color: #0f172a; }
-  .btn-accent { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .btn-primary { background: linear-gradient(180deg, var(--primary), var(--primary-hover)); color: #fffaf0; border-color: var(--primary-hover); }
+  [data-theme="dark"] .btn-primary { color: #1c120a; }
+  .btn-accent { background: linear-gradient(180deg, #d97706, #b45309); color: #fff; border-color: #92400e; }
   .btn-warn { background: var(--warn-soft); color: var(--warn); border-color: var(--warn); }
   .btn-danger { background: var(--danger); color: #fff; border-color: var(--danger); }
   .btn-success { background: var(--success); color: #fff; border-color: var(--success); }
@@ -92,7 +101,7 @@
 
   .card {
     background: var(--surface);
-    border: 1px solid var(--border);
+    border: 2px solid var(--border);
     border-radius: var(--radius);
     padding: 20px;
     box-shadow: var(--shadow);
@@ -108,13 +117,16 @@
     background: var(--surface); color: var(--text); cursor: pointer; text-align: left;
     transition: all 0.15s ease;
   }
-  .mode-tab:hover { border-color: var(--accent); }
+  .mode-tab:hover { border-color: var(--accent); transform: translateY(-1px); }
   .mode-tab.active {
     border-color: var(--primary); background: var(--accent-soft);
-    box-shadow: 0 4px 14px rgba(2, 132, 199, 0.16);
+    box-shadow: 0 4px 16px rgba(180, 83, 9, 0.22);
   }
-  .mode-tab .mt-title { font-weight: 800; font-size: 0.98rem; color: var(--primary); display: block; }
-  .mode-tab .mt-desc { font-size: 0.8rem; color: var(--text-muted); margin-top: 2px; display: block; }
+  .mode-tab .mt-title {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 800; font-size: 1rem; color: var(--primary); display: block;
+  }
+  .mode-tab .mt-desc { font-size: 0.8rem; color: var(--text-muted); margin-top: 3px; display: block; }
 
   /* Math */
   .frac {
@@ -170,19 +182,22 @@
   }
   .hat-chip.active { border-color: var(--text); transform: scale(1.12); }
 
-  /* Player Scoreboard Cards */
+  /* Wanted Poster Player Cards */
   .players-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
   @media (max-width: 640px) { .players-bar { grid-template-columns: 1fr; } }
   .p-card {
-    padding: 10px 12px; border-radius: 10px; border: 1.5px solid var(--border);
-    background: var(--surface-2); display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 11px 13px; border-radius: 11px; border: 2px dashed var(--border);
+    background: var(--surface); display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    box-shadow: 0 2px 8px rgba(120, 53, 15, 0.08);
   }
-  .p-card.is-me { border-color: var(--accent); background: var(--accent-soft); }
-  .p-card.is-locked { border-color: var(--success); }
-  .p-dot { width: 14px; height: 14px; border-radius: 50%; flex-shrink: 0; }
-  .p-name { font-weight: 700; font-size: 0.9rem; }
-  .p-sub { font-size: 0.76rem; color: var(--text-muted); }
-  .p-score { font-size: 1.15rem; font-weight: 800; color: var(--primary); }
+  .p-card.is-me { border-style: solid; border-color: var(--accent); background: var(--accent-soft); }
+  .p-card.is-locked { border-style: solid; border-color: var(--success); }
+  .p-dot { width: 14px; height: 14px; border-radius: 50%; flex-shrink: 0; border: 1.5px solid rgba(0,0,0,0.25); }
+  .p-name { font-weight: 800; font-size: 0.92rem; }
+  .p-sub { font-size: 0.75rem; color: var(--text-muted); }
+  .p-rank { font-size: 0.72rem; font-weight: 700; color: var(--cowboy); background: var(--cowboy-soft); padding: 1px 6px; border-radius: 99px; display: inline-block; margin-top: 2px; }
+  .p-streak { font-size: 0.72rem; font-weight: 800; color: #b91c1c; background: #fee2e2; padding: 1px 6px; border-radius: 99px; margin-left: 4px; }
+  .p-score { font-family: Georgia, serif; font-size: 1.2rem; font-weight: 900; color: var(--primary); white-space: nowrap; }
 
   .room-code-box {
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -922,6 +937,13 @@ function buildArenaDeck(typeFilter, count) {
   });
 }
 
+function getCowboyRank(score) {
+  if (score >= 1200) return "★ Huyền Thoại Viễn Tây";
+  if (score >= 700) return "★ Cảnh Sát Trưởng";
+  if (score >= 300) return "★ Xạ Thủ Thảo Nguyên";
+  return "★ Tân Binh Cao Bồi";
+}
+
 function renderArenaPlayersBar(targetEl, myId = null) {
   targetEl.innerHTML = "";
   arena.players.forEach((p) => {
@@ -930,15 +952,17 @@ function renderArenaPlayersBar(targetEl, myId = null) {
     if (myId && p.id === myId) card.classList.add("is-me");
     const locked = arena.locks[p.id];
     if (locked !== undefined) card.classList.add("is-locked");
+    const streakHtml = (p.streak && p.streak >= 2) ? `<span class="p-streak">🔥 x${p.streak}</span>` : "";
     card.innerHTML = `
       <div style="display:flex; align-items:center; gap:9px;">
         <span class="p-dot" style="background:${p.color};"></span>
         <div>
-          <div class="p-name">${p.name}${myId && p.id === myId ? " (Bạn)" : ""}${p.isBot ? " 🤖" : ""}</div>
-          <div class="p-sub">${locked !== undefined ? "✅ Đã chốt" : (arena.phase === "question" ? "⏳ Đang suy nghĩ..." : `Thắng súng: ${p.sheriffWins}`)}</div>
+          <div class="p-name">${p.name}${myId && p.id === myId ? " (Bạn)" : ""}${p.isBot ? " 🤖" : ""}${streakHtml}</div>
+          <div class="p-rank">${getCowboyRank(p.score)}</div>
+          <div class="p-sub">${locked !== undefined ? "✅ Đã lên nòng" : (arena.phase === "question" ? "⏳ Đang ngắm bắn..." : `Thắng súng: ${p.sheriffWins}`)}</div>
         </div>
       </div>
-      <div class="p-score">${p.score}đ</div>
+      <div class="p-score">$${p.score}</div>
     `;
     targetEl.appendChild(card);
   });
@@ -968,8 +992,12 @@ function evaluateRoundAnswers() {
       if (!p) return;
       if (e.optIdx === q.answer) {
         const speedBonus = Math.max(0, 20 - rank * 8);
-        p.score += 100 + speedBonus;
-        bonuses.push(`${p.name} +${100 + speedBonus}đ`);
+        p.streak = (p.streak || 0) + 1;
+        const streakBonus = p.streak >= 2 ? 25 : 0;
+        p.score += 100 + speedBonus + streakBonus;
+        bonuses.push(`${p.name} +$${100 + speedBonus + streakBonus}${streakBonus ? " 🔥" : ""}`);
+      } else {
+        p.streak = 0;
       }
     });
     const consensusTxt = distinctOpts.length === 1
@@ -1202,21 +1230,38 @@ function resolveActiveDuel() {
         const q = arena.deck[arena.roundIdx];
         const logs = [];
         if (winOpt === q.answer) {
-          winPlayer.score += 200;
-          logs.push(`🏆 Sheriff <strong>${winPlayer.name}</strong> thắng súng & chốt ĐÚNG (${LETTERS[winOpt]}): <strong>+200đ</strong>`);
+          winPlayer.streak = (winPlayer.streak || 0) + 1;
+          const streakBonus = winPlayer.streak >= 2 ? 25 : 0;
+          winPlayer.score += 200 + streakBonus;
+          logs.push(`🏆 Sheriff <strong>${winPlayer.name}</strong> thắng súng & chốt ĐÚNG (${LETTERS[winOpt]}): <strong>+$${200 + streakBonus}</strong>${streakBonus ? " 🔥" : ""}`);
           Object.entries(arena.locks).forEach(([pid, info]) => {
-            if (pid !== winnerId && info.optIdx === q.answer) {
-              const ally = arena.players.find((x) => x.id === pid);
-              if (ally) { ally.score += 100; logs.push(`${ally.name} cùng phe đúng: +100đ`); }
+            if (pid !== winnerId) {
+              const other = arena.players.find((x) => x.id === pid);
+              if (!other) return;
+              if (info.optIdx === q.answer) {
+                other.streak = (other.streak || 0) + 1;
+                other.score += 100;
+                logs.push(`${other.name} cùng phe đúng: +$100`);
+              } else {
+                other.streak = 0;
+              }
             }
           });
         } else {
+          winPlayer.streak = 0;
           winPlayer.score -= 75;
-          logs.push(`💀 Sheriff <strong>${winPlayer.name}</strong> thắng súng nhưng chốt SAI (${LETTERS[winOpt]}): <strong>−75đ</strong>!`);
+          logs.push(`💀 Sheriff <strong>${winPlayer.name}</strong> thắng súng nhưng chốt SAI (${LETTERS[winOpt]}): <strong>−$75</strong>!`);
           Object.entries(arena.locks).forEach(([pid, info]) => {
-            if (pid !== winnerId && info.optIdx === q.answer) {
-              const martyr = arena.players.find((x) => x.id === pid);
-              if (martyr) { martyr.score += 100; logs.push(`🎖️ ${martyr.name} tuy thua súng nhưng chọn ĐÚNG: <strong>+100đ</strong>`); }
+            if (pid !== winnerId) {
+              const other = arena.players.find((x) => x.id === pid);
+              if (!other) return;
+              if (info.optIdx === q.answer) {
+                other.streak = (other.streak || 0) + 1;
+                other.score += 100;
+                logs.push(`🎖️ ${other.name} tuy thua súng nhưng chọn ĐÚNG: <strong>+$100</strong>`);
+              } else {
+                other.streak = 0;
+              }
             }
           });
         }
@@ -1437,9 +1482,10 @@ function renderArenaEndUI() {
     c.innerHTML = `
       <div>
         <div class="p-name">${medals[idx] || ""} — ${p.name}</div>
+        <div class="p-rank">${getCowboyRank(p.score)}</div>
         <div class="p-sub">Thắng súng: ${p.sheriffWins} &bull; Phản xạ nhanh nhất: ${p.fastestMs ? p.fastestMs + " ms" : "—"}</div>
       </div>
-      <div class="p-score">${p.score}đ</div>
+      <div class="p-score">$${p.score}</div>
     `;
     bar.appendChild(c);
   });
