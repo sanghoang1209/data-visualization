@@ -3,762 +3,1532 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Đấu Trường Cao Bồi & Quiz Trực Quan Hóa Dữ Liệu (120 Câu)</title>
+<title>Sunset Showdown — Trực Quan Hóa Dữ Liệu (16-Bit Arcade)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Handjet:wght@700;800&family=JetBrains+Mono:wght@700;800&family=Pixelify+Sans:wght@700&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg: #f3e6cf;
-    --bg-pattern: radial-gradient(circle at 20% 10%, rgba(217, 119, 6, 0.12), transparent 45%), radial-gradient(circle at 80% 90%, rgba(153, 27, 27, 0.08), transparent 45%);
-    --surface: #fffaf0;
-    --surface-2: #f8edd9;
-    --text: #29180d;
-    --text-muted: #6b4423;
-    --border: #c9a77c;
-    --primary: #8b2615;
-    --primary-hover: #701a0c;
-    --accent: #b45309;
-    --accent-soft: #fde68a;
-    --success: #15803d;
-    --success-soft: #dcfce7;
-    --danger: #b91c1c;
-    --danger-soft: #fee2e2;
-    --warn: #b45309;
-    --warn-soft: #fef3c7;
-    --cowboy: #78350f;
-    --cowboy-soft: #fde68a;
-    --shadow: 0 6px 22px rgba(74, 38, 12, 0.14);
-    --radius: 14px;
-  }
-  [data-theme="dark"] {
-    --bg: #160f0a;
-    --bg-pattern: radial-gradient(circle at 20% 10%, rgba(217, 119, 6, 0.12), transparent 45%), radial-gradient(circle at 80% 90%, rgba(185, 28, 28, 0.1), transparent 45%);
-    --surface: #241911;
-    --surface-2: #312217;
-    --text: #fef3c7;
-    --text-muted: #d6b287;
-    --border: #5c3d24;
-    --primary: #f59e0b;
-    --primary-hover: #d97706;
-    --accent: #fbbf24;
-    --accent-soft: rgba(245, 158, 11, 0.18);
-    --success: #4ade80;
-    --success-soft: rgba(22, 163, 74, 0.2);
-    --danger: #f87171;
-    --danger-soft: rgba(220, 38, 38, 0.22);
-    --warn: #fbbf24;
-    --warn-soft: rgba(217, 119, 6, 0.22);
-    --cowboy: #fde68a;
-    --cowboy-soft: rgba(217, 119, 6, 0.25);
-    --shadow: 0 6px 28px rgba(0, 0, 0, 0.5);
-  }
+:root {
+  --gold: #FFD13B;
+  --gold-dim: #E09F1F;
+  --on-gold: #1E110E;
+  --parchment: #FFF3DC;
+  --on-parchment: #26150F;
+  --parchment-dim: #F0D9B5;
+  --arcade-wood: #3D1E14;
+  --arcade-wood-dark: #26120C;
+  --arcade-panel: #1C100D;
+  --on-arcade-panel: #FFF8EB;
+  --muted-arcade: #C7B299;
+  --sunset-orange: #FF6B2B;
+  --cactus-teal: #18A999;
+  --success: #2ECC71;
+  --on-success: #0B2415;
+  --danger: #E63946;
+  --ink: #140B08;
+  --shadow-sm: 2px 2px 0 var(--ink);
+  --shadow-md: 4px 4px 0 var(--ink);
+  --shadow-lg: 6px 6px 0 var(--ink);
+  --font-display: 'Handjet', 'Pixelify Sans', monospace;
+  --font-body: 'Chakra Petch', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
 
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    background-color: var(--bg);
-    background-image: var(--bg-pattern);
-    color: var(--text);
-    line-height: 1.55;
-    min-height: 100vh;
-    transition: background 0.2s, color 0.2s;
-  }
-  .container { max-width: 1120px; margin: 0 auto; padding: 18px 16px 48px; }
+*, *::before, *::after {
+  box-sizing: border-box;
+  border-radius: 0 !important;
+}
 
-  .topbar {
-    display: flex; align-items: center; justify-content: space-between;
-    gap: 12px; margin-bottom: 16px; flex-wrap: wrap;
-    padding: 12px 18px; border-radius: var(--radius);
-    background: var(--surface); border: 2px solid var(--border);
-    box-shadow: var(--shadow);
-  }
-  .brand h1 {
-    font-family: Georgia, "Palatino Linotype", "Times New Roman", serif;
-    font-size: 1.42rem; color: var(--primary); font-weight: 900; letter-spacing: 0.4px;
-  }
-  .brand p { font-size: 0.84rem; color: var(--text-muted); font-weight: 600; }
-  .topbar-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background: var(--arcade-wood-dark);
+  color: var(--on-arcade-panel);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.4;
+  overflow-x: hidden;
+  -webkit-font-smoothing: none;
+}
 
-  .btn {
-    border: 1.5px solid var(--border);
-    background: var(--surface-2);
-    color: var(--text);
-    padding: 8px 14px;
-    border-radius: 9px;
-    font-size: 0.88rem;
-    font-weight: 700;
-    cursor: pointer;
-    transition: all 0.15s ease;
-    display: inline-flex; align-items: center; gap: 6px;
-  }
-  .btn:hover:not(:disabled) { border-color: var(--accent); transform: translateY(-1px); box-shadow: 0 3px 10px rgba(0,0,0,0.12); }
-  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
-  .btn-primary { background: linear-gradient(180deg, var(--primary), var(--primary-hover)); color: #fffaf0; border-color: var(--primary-hover); }
-  [data-theme="dark"] .btn-primary { color: #1c120a; }
-  .btn-accent { background: linear-gradient(180deg, #d97706, #b45309); color: #fff; border-color: #92400e; }
-  .btn-warn { background: var(--warn-soft); color: var(--warn); border-color: var(--warn); }
-  .btn-danger { background: var(--danger); color: #fff; border-color: var(--danger); }
-  .btn-success { background: var(--success); color: #fff; border-color: var(--success); }
-  .btn-sm { padding: 5px 10px; font-size: 0.8rem; }
+.hidden { display: none !important; }
 
-  .card {
-    background: var(--surface);
-    border: 2px solid var(--border);
-    border-radius: var(--radius);
-    padding: 20px;
-    box-shadow: var(--shadow);
-  }
+/* Full-viewport 16-bit Canvas Backdrop */
+#worldCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  object-fit: cover;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  z-index: 0;
+  pointer-events: none;
+}
 
-  /* Mode Tabs */
-  .mode-tabs {
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 18px;
-  }
-  @media (max-width: 720px) { .mode-tabs { grid-template-columns: 1fr; } }
-  .mode-tab {
-    padding: 14px 16px; border-radius: 12px; border: 2px solid var(--border);
-    background: var(--surface); color: var(--text); cursor: pointer; text-align: left;
-    transition: all 0.15s ease;
-  }
-  .mode-tab:hover { border-color: var(--accent); transform: translateY(-1px); }
-  .mode-tab.active {
-    border-color: var(--primary); background: var(--accent-soft);
-    box-shadow: 0 4px 16px rgba(180, 83, 9, 0.22);
-  }
-  .mode-tab .mt-title {
-    font-family: Georgia, "Times New Roman", serif;
-    font-weight: 800; font-size: 1rem; color: var(--primary); display: block;
-  }
-  .mode-tab .mt-desc { font-size: 0.8rem; color: var(--text-muted); margin-top: 3px; display: block; }
+.crt-scanlines {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(20, 11, 8, 0) 0px,
+    rgba(20, 11, 8, 0) 3px,
+    rgba(20, 11, 8, 0.10) 4px
+  );
+}
 
-  /* Math */
-  .frac {
-    display: inline-flex; flex-direction: column; vertical-align: middle;
-    text-align: center; font-size: 0.88em; margin: 0 2px; line-height: 1.1;
-  }
-  .frac .num { border-bottom: 1px solid currentColor; padding: 0 3px 1px; }
-  .frac .den { padding: 1px 3px 0; }
+.app-layer {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
 
-  /* Form controls */
-  .input, select {
-    width: 100%; padding: 9px 12px; border-radius: 8px;
-    border: 1px solid var(--border); background: var(--surface-2);
-    color: var(--text); font-size: 0.92rem;
-  }
-  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-  @media (max-width: 780px) { .grid-2 { grid-template-columns: 1fr; } }
-  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-  @media (max-width: 720px) { .grid-3 { grid-template-columns: 1fr; } }
+/* Pixel UI Primitives */
+.px-box {
+  background: var(--arcade-panel);
+  border: 4px solid var(--ink);
+  box-shadow: var(--shadow-md);
+  color: var(--on-arcade-panel);
+}
 
-  .section-title {
-    font-size: 1rem; font-weight: 700; color: var(--primary);
-    margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between;
-    flex-wrap: wrap; gap: 8px;
-  }
-  .pill-row { display: flex; gap: 7px; flex-wrap: wrap; }
-  .pill {
-    padding: 6px 11px; border: 1px solid var(--border); border-radius: 8px;
-    background: var(--surface-2); color: var(--text); cursor: pointer; font-size: 0.83rem; font-weight: 600;
-  }
-  .pill.active { background: var(--accent-soft); border-color: var(--accent); color: var(--primary); }
+.px-parchment {
+  background: var(--parchment);
+  border: 4px solid var(--ink);
+  box-shadow: var(--shadow-md);
+  color: var(--on-parchment);
+}
 
-  .lecture-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  @media (max-width: 560px) { .lecture-list { grid-template-columns: 1fr; } }
-  .lecture-item {
-    display: flex; align-items: flex-start; gap: 8px;
-    padding: 9px 11px; border: 1px solid var(--border); border-radius: 8px;
-    background: var(--surface-2); cursor: pointer; font-size: 0.84rem;
-  }
-  .lecture-item input { margin-top: 3px; accent-color: var(--primary); }
-  .lecture-item .lec-badge { font-weight: 700; color: var(--primary); display: block; font-size: 0.8rem; }
+.px-wood {
+  background: var(--arcade-wood);
+  border: 4px solid var(--ink);
+  box-shadow: var(--shadow-md);
+  color: var(--on-arcade-panel);
+}
 
-  .option-group { margin-bottom: 13px; }
-  .option-group label.group-lbl { display: block; font-weight: 600; font-size: 0.85rem; margin-bottom: 5px; color: var(--text-muted); }
-  .toggle-row { display: flex; align-items: center; justify-content: space-between; padding: 7px 0; border-bottom: 1px solid var(--border); font-size: 0.88rem; }
-  .toggle-row:last-child { border-bottom: none; }
+.px-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  line-height: 1.05;
+  text-transform: uppercase;
+  text-shadow: 2px 2px 0 var(--ink);
+}
 
-  /* Hat color picker */
-  .hat-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
-  .hat-chip {
-    width: 30px; height: 30px; border-radius: 50%; border: 2px solid transparent; cursor: pointer;
-    box-shadow: inset 0 0 0 2px rgba(255,255,255,0.4);
-  }
-  .hat-chip.active { border-color: var(--text); transform: scale(1.12); }
+.px-mono {
+  font-family: var(--font-mono);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
 
-  /* Wanted Poster Player Cards */
-  .players-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
-  @media (max-width: 640px) { .players-bar { grid-template-columns: 1fr; } }
-  .p-card {
-    padding: 11px 13px; border-radius: 11px; border: 2px dashed var(--border);
-    background: var(--surface); display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    box-shadow: 0 2px 8px rgba(120, 53, 15, 0.08);
-  }
-  .p-card.is-me { border-style: solid; border-color: var(--accent); background: var(--accent-soft); }
-  .p-card.is-locked { border-style: solid; border-color: var(--success); }
-  .p-dot { width: 14px; height: 14px; border-radius: 50%; flex-shrink: 0; border: 1.5px solid rgba(0,0,0,0.25); }
-  .p-name { font-weight: 800; font-size: 0.92rem; }
-  .p-sub { font-size: 0.75rem; color: var(--text-muted); }
-  .p-rank { font-size: 0.72rem; font-weight: 700; color: var(--cowboy); background: var(--cowboy-soft); padding: 1px 6px; border-radius: 99px; display: inline-block; margin-top: 2px; }
-  .p-streak { font-size: 0.72rem; font-weight: 800; color: #b91c1c; background: #fee2e2; padding: 1px 6px; border-radius: 99px; margin-left: 4px; }
-  .p-score { font-family: Georgia, serif; font-size: 1.2rem; font-weight: 900; color: var(--primary); white-space: nowrap; }
+.px-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 16px;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.95rem;
+  border: 4px solid var(--ink);
+  box-shadow: var(--shadow-md);
+  background: var(--parchment);
+  color: var(--on-parchment);
+  cursor: pointer;
+  transition: none;
+  user-select: none;
+}
 
-  .room-code-box {
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 1.8rem; font-weight: 900; letter-spacing: 4px;
-    padding: 10px 18px; border-radius: 10px; background: var(--cowboy-soft);
-    color: var(--cowboy); border: 2px dashed var(--warn); display: inline-block;
-  }
+.px-btn:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
 
-  /* Quiz / Question UI */
-  .progress-wrap { background: var(--border); height: 8px; border-radius: 99px; overflow: hidden; margin-bottom: 12px; }
-  .progress-bar { height: 100%; background: linear-gradient(90deg, var(--primary), var(--accent)); width: 0%; transition: width 0.25s ease; }
+.px-btn:active:not(:disabled) {
+  transform: translate(3px, 3px);
+  box-shadow: none;
+}
 
-  .q-meta { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
-  .badge { display: inline-block; padding: 3px 10px; border-radius: 99px; font-size: 0.78rem; font-weight: 700; background: var(--accent-soft); color: var(--primary); }
-  .badge-diff { background: var(--surface-2); border: 1px solid var(--border); color: var(--text-muted); }
-  .badge-img { background: var(--warn-soft); color: var(--warn); }
+.px-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
 
-  .q-text { font-size: 1.06rem; font-weight: 600; margin-bottom: 14px; line-height: 1.55; }
-  .q-figure { margin: 0 0 14px; padding: 10px; border: 1px solid var(--border); border-radius: 10px; background: #fff; text-align: center; }
-  .q-figure img { max-width: 100%; max-height: 290px; object-fit: contain; cursor: zoom-in; border-radius: 4px; }
-  .q-figure-hint { font-size: 0.75rem; color: #64748b; margin-top: 4px; }
+.px-btn-gold {
+  background: var(--gold);
+  color: var(--on-gold);
+}
 
-  .options-list { display: flex; flex-direction: column; gap: 9px; }
-  .opt-btn {
-    width: 100%; text-align: left; padding: 11px 14px;
-    border: 1.5px solid var(--border); border-radius: 10px;
-    background: var(--surface-2); color: var(--text);
-    font-size: 0.94rem; cursor: pointer;
-    display: flex; align-items: flex-start; gap: 12px; transition: all 0.14s ease;
-  }
-  .opt-btn:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-soft); }
-  .opt-btn.selected { border-color: var(--primary); background: var(--accent-soft); font-weight: 600; }
-  .opt-btn.correct { border-color: var(--success); background: var(--success-soft); }
-  .opt-btn.wrong { border-color: var(--danger); background: var(--danger-soft); }
-  .opt-key {
-    min-width: 26px; height: 26px; border-radius: 6px;
-    background: var(--surface); border: 1px solid var(--border);
-    display: inline-flex; align-items: center; justify-content: center;
-    font-weight: 700; font-size: 0.82rem; flex-shrink: 0;
-  }
-  .opt-btn.selected .opt-key { background: var(--primary); color: #fff; border-color: var(--primary); }
-  [data-theme="dark"] .opt-btn.selected .opt-key { color: #0f172a; }
-  .opt-btn.correct .opt-key { background: var(--success); color: #fff; border-color: var(--success); }
-  .opt-btn.wrong .opt-key { background: var(--danger); color: #fff; border-color: var(--danger); }
+.px-btn-orange {
+  background: var(--sunset-orange);
+  color: #FFF8EB;
+}
 
-  .explanation-box {
-    margin-top: 14px; padding: 13px 15px; border-radius: 10px;
-    border-left: 4px solid var(--accent); background: var(--surface-2); font-size: 0.9rem;
-  }
-  .explanation-box.is-correct { border-left-color: var(--success); background: var(--success-soft); }
-  .explanation-box.is-wrong { border-left-color: var(--danger); background: var(--danger-soft); }
+.px-btn-teal {
+  background: var(--cactus-teal);
+  color: #06221F;
+}
 
-  /* Cowboy Gunfight Arena */
-  .duel-arena {
-    position: relative; border-radius: 14px; overflow: hidden;
-    border: 2px solid #b45309;
-    background: linear-gradient(180deg, #7c2d12 0%, #c2410c 36%, #f59e0b 62%, #d97706 63%, #92400e 100%);
-    color: #fff; padding: 18px; min-height: 330px;
-    display: flex; flex-direction: column; justify-content: space-between;
-  }
-  .duel-banner {
-    text-align: center; background: rgba(15, 23, 42, 0.72);
-    padding: 10px 14px; border-radius: 10px; backdrop-filter: blur(4px);
-  }
-  .duel-banner h2 { font-size: 1.25rem; color: #fde68a; }
-  .duel-banner p { font-size: 0.86rem; color: #f8fafc; margin-top: 2px; }
-  .duel-stage {
-    display: flex; align-items: flex-end; justify-content: space-between;
-    padding: 14px 18px 8px; gap: 12px; position: relative;
-  }
-  .cowboy-slot { text-align: center; width: 42%; transition: transform 0.25s ease; }
-  .cowboy-slot.loser { opacity: 0.55; transform: rotate(-12deg) translateY(10px); }
-  .cowboy-slot.winner { transform: scale(1.08); }
-  .cowboy-name {
-    font-weight: 800; font-size: 0.95rem; background: rgba(15, 23, 42, 0.75);
-    padding: 4px 10px; border-radius: 99px; display: inline-block; margin-top: 6px;
-  }
-  .cowboy-choice { font-size: 0.8rem; color: #fef3c7; font-weight: 700; margin-top: 3px; }
-  .duel-center {
-    text-align: center; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
-  }
-  .draw-btn {
-    padding: 18px 28px; border-radius: 14px; border: 3px solid #fef3c7;
-    font-size: 1.15rem; font-weight: 900; cursor: pointer;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.4); transition: transform 0.08s;
-    text-transform: uppercase;
-  }
-  .draw-btn.waiting { background: #dc2626; color: #fff; }
-  .draw-btn.ready { background: #16a34a; color: #fff; transform: scale(1.1); animation: pulseDraw 0.45s infinite alternate; }
-  .draw-btn:disabled { opacity: 0.65; cursor: not-allowed; animation: none; }
-  @keyframes pulseDraw { from { box-shadow: 0 0 0 0 rgba(34,197,94,0.8); } to { box-shadow: 0 0 0 18px rgba(34,197,94,0); } }
+.px-btn-danger {
+  background: var(--danger);
+  color: #FFF8EB;
+}
 
-  .tumbleweed {
-    position: absolute; bottom: 26px; left: -40px; font-size: 1.5rem;
-    animation: rollTumble 6s linear infinite; pointer-events: none;
-  }
-  @keyframes rollTumble {
-    0% { left: -40px; transform: rotate(0deg); }
-    100% { left: 105%; transform: rotate(720deg); }
-  }
+.px-btn-dark {
+  background: var(--arcade-wood);
+  color: var(--on-arcade-panel);
+}
 
-  /* Local hotseat panels */
-  .hotseat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
-  @media (max-width: 720px) { .hotseat-grid { grid-template-columns: 1fr; } }
-  .hs-box {
-    padding: 12px; border-radius: 10px; border: 1.5px solid var(--border);
-    background: var(--surface-2); text-align: center;
-  }
-  .hs-box.locked { border-color: var(--success); background: var(--success-soft); }
-  .hs-keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 8px; }
-  .hs-key-btn {
-    padding: 8px 4px; border-radius: 8px; border: 1px solid var(--border);
-    background: var(--surface); color: var(--text); font-weight: 700; cursor: pointer; font-size: 0.85rem;
-  }
-  .hs-key-btn:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-soft); }
+.px-icon-btn {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  font-size: 1.1rem;
+  background: var(--arcade-wood);
+  color: var(--gold);
+  border: 3px solid var(--ink);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: none;
+}
 
-  /* Solo layout */
-  .quiz-layout { display: grid; grid-template-columns: 1fr 270px; gap: 18px; align-items: start; }
-  @media (max-width: 860px) { .quiz-layout { grid-template-columns: 1fr; } }
-  .nav-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 10px; max-height: 360px; overflow-y: auto; }
-  .nav-cell { height: 32px; border-radius: 6px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-size: 0.8rem; font-weight: 600; cursor: pointer; position: relative; }
-  .nav-cell.current { outline: 2px solid var(--accent); }
-  .nav-cell.answered { background: var(--accent-soft); border-color: var(--accent); color: var(--primary); }
-  .nav-cell.ok { background: var(--success-soft); border-color: var(--success); color: var(--success); }
-  .nav-cell.bad { background: var(--danger-soft); border-color: var(--danger); color: var(--danger); }
-  .nav-cell.flagged::after { content: ""; position: absolute; top: 3px; right: 3px; width: 6px; height: 6px; border-radius: 50%; background: var(--warn); }
+.px-icon-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
 
-  .chart-bars { margin-top: 14px; display: flex; flex-direction: column; gap: 9px; }
-  .bar-row { display: grid; grid-template-columns: 210px 1fr 75px; gap: 10px; align-items: center; font-size: 0.84rem; }
-  @media (max-width: 600px) { .bar-row { grid-template-columns: 1fr; gap: 4px; } }
-  .bar-track { height: 14px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 99px; overflow: hidden; }
-  .bar-fill { height: 100%; border-radius: 99px; }
-  .review-item { padding: 14px; border: 1px solid var(--border); border-radius: 10px; margin-top: 10px; background: var(--surface-2); }
-  .review-item.rev-ok { border-left: 4px solid var(--success); }
-  .review-item.rev-bad { border-left: 4px solid var(--danger); }
+.px-input, .px-select {
+  background: var(--parchment);
+  color: var(--on-parchment);
+  border: 3px solid var(--ink);
+  box-shadow: inset 2px 2px 0 rgba(20, 11, 8, 0.2);
+  padding: 8px 12px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.95rem;
+  outline: none;
+}
 
-  .modal-backdrop {
-    position: fixed; inset: 0; background: rgba(15, 23, 42, 0.85);
-    display: flex; align-items: center; justify-content: center; z-index: 9999; padding: 20px; cursor: zoom-out;
+.px-input:focus, .px-select:focus {
+  background: #FFFDF7;
+  outline: 2px solid var(--gold);
+}
+
+/* ==================== TOP GLOBAL BAR (HOME / SOLO / PODIUM) ==================== */
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 18px;
+  background: rgba(28, 16, 13, 0.92);
+  border-bottom: 4px solid var(--ink);
+}
+
+.brand-lockup {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-badge {
+  background: var(--gold);
+  color: var(--on-gold);
+  border: 3px solid var(--ink);
+  box-shadow: var(--shadow-sm);
+  padding: 4px 10px;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.brand-sub {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--muted-arcade);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ==================== ARCADE LOBBY (HOME SCREEN) ==================== */
+.home-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  gap: 16px;
+}
+
+.hero-sign {
+  text-align: center;
+  padding: 14px 26px;
+  background: var(--arcade-wood);
+  border: 4px solid var(--ink);
+  box-shadow: var(--shadow-lg);
+  max-width: 780px;
+  width: 100%;
+}
+
+.hero-sign h1 {
+  margin: 0;
+  font-size: clamp(2rem, 4.5vw, 3.2rem);
+  color: var(--gold);
+}
+
+.hero-sign p {
+  margin: 4px 0 0;
+  color: var(--parchment-dim);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.mode-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.mode-tab {
+  padding: 10px 18px;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 800;
+  border: 4px solid var(--ink);
+  box-shadow: var(--shadow-md);
+  background: var(--arcade-wood);
+  color: var(--parchment-dim);
+  cursor: pointer;
+  transition: none;
+}
+
+.mode-tab.active {
+  background: var(--gold);
+  color: var(--on-gold);
+  transform: translateY(-2px);
+}
+
+.lobby-card {
+  max-width: 820px;
+  width: 100%;
+  padding: 20px;
+}
+
+.form-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.form-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+@media (max-width: 720px) {
+  .form-grid-2, .form-grid-3 {
+    grid-template-columns: 1fr;
   }
-  .modal-backdrop img { max-width: 96vw; max-height: 92vh; background: #fff; padding: 8px; border-radius: 8px; }
-  .hidden { display: none !important; }
+}
+
+.field-label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--gold);
+  margin-bottom: 5px;
+}
+
+.hat-picker {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.hat-chip {
+  width: 38px;
+  height: 38px;
+  border: 3px solid var(--ink);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  transition: none;
+}
+
+.hat-chip.active {
+  outline: 3px solid var(--gold);
+  transform: translateY(-2px);
+}
+
+.room-code-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--arcade-wood);
+  border: 4px solid var(--ink);
+  margin-bottom: 14px;
+}
+
+.room-code-big {
+  font-family: var(--font-mono);
+  font-size: 1.8rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: var(--gold);
+}
+
+.lobby-roster {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+@media (max-width: 640px) {
+  .lobby-roster { grid-template-columns: 1fr; }
+}
+
+.roster-slot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  background: var(--arcade-wood-dark);
+  border: 3px solid var(--ink);
+}
+
+/* ==================== OPTION B: IMMERSIVE ARENA HUD ==================== */
+#arenaScreen {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+@media (min-width: 768px) and (min-height: 700px) {
+  #arenaScreen { height: 100vh; overflow: hidden; }
+}
+
+/* Top HUD Bar */
+.arena-hud-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 16px;
+  background: rgba(28, 16, 13, 0.92);
+  border-bottom: 4px solid var(--ink);
+}
+
+.hud-cluster {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hud-pill {
+  background: var(--arcade-wood);
+  border: 3px solid var(--ink);
+  box-shadow: var(--shadow-sm);
+  padding: 4px 10px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--parchment);
+}
+
+.hud-pill-gold {
+  background: var(--gold);
+  color: var(--on-gold);
+}
+
+/* Dynamite Fuse Timer */
+.dynamite-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--arcade-wood-dark);
+  border: 3px solid var(--ink);
+  box-shadow: var(--shadow-sm);
+  padding: 4px 12px;
+}
+
+.fuse-track {
+  width: 110px;
+  height: 12px;
+  background: #0F0806;
+  border: 2px solid var(--ink);
+  position: relative;
+  overflow: hidden;
+}
+
+.fuse-fill {
+  height: 100%;
+  background: var(--sunset-orange);
+  width: 100%;
+  transition: width 0.25s steps(4);
+}
+
+.fuse-fill.urgent {
+  background: var(--danger);
+  animation: blinkStep 0.4s steps(2) infinite;
+}
+
+@keyframes blinkStep {
+  50% { opacity: 0.45; }
+}
+
+/* Mid-Stage: Cowboys + Optional Chart Frame */
+.arena-stage {
+  flex: 1;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 8px 16px 10px;
+  min-height: 220px;
+}
+
+.stage-chart-frame {
+  position: relative;
+  background: var(--arcade-wood);
+  border: 4px solid var(--ink);
+  box-shadow: var(--shadow-md);
+  padding: 6px;
+  margin-bottom: auto;
+  margin-top: 4px;
+  max-width: 440px;
+  cursor: pointer;
+}
+
+.stage-chart-frame img {
+  display: block;
+  max-height: 155px;
+  max-width: 100%;
+  background: #FFF;
+  border: 2px solid var(--ink);
+}
+
+.stage-chart-zoom {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  background: var(--gold);
+  color: var(--on-gold);
+  border: 2px solid var(--ink);
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 2px 6px;
+}
+
+.cowboy-lineup {
+  width: 100%;
+  max-width: 960px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  gap: 16px;
+  padding-bottom: 4px;
+}
+
+.cowboy-actor {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 120px;
+}
+
+/* Floating Gunsmoke Puffs Above Cowboy Heads */
+.head-puff-slot {
+  position: relative;
+  height: 44px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  margin-bottom: 2px;
+}
+
+.status-puff {
+  padding: 3px 9px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 800;
+  border: 3px solid var(--ink);
+  box-shadow: var(--shadow-sm);
+  background: var(--parchment);
+  color: var(--on-parchment);
+  white-space: nowrap;
+}
+
+.status-puff.waiting {
+  background: var(--arcade-wood);
+  color: var(--muted-arcade);
+}
+
+.status-puff.locked {
+  background: var(--gold);
+  color: var(--on-gold);
+}
+
+.score-puff {
+  position: absolute;
+  bottom: 4px;
+  padding: 4px 10px;
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 800;
+  border: 3px solid var(--ink);
+  box-shadow: var(--shadow-sm);
+  white-space: nowrap;
+  z-index: 5;
+  animation: puffRise 1.6s steps(8) forwards;
+}
+
+.score-puff.pos {
+  background: var(--success);
+  color: var(--on-success);
+}
+
+.score-puff.neg {
+  background: var(--danger);
+  color: #FFF8EB;
+}
+
+.score-puff.zero {
+  background: var(--parchment-dim);
+  color: var(--on-parchment);
+}
+
+@keyframes puffRise {
+  0% { transform: translateY(6px); opacity: 1; }
+  75% { transform: translateY(-22px); opacity: 1; }
+  100% { transform: translateY(-30px); opacity: 0; }
+}
+
+.cowboy-sprite-box {
+  width: 96px;
+  height: 108px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cowboy-sprite-box.anim-idle svg {
+  animation: idleBob 0.7s steps(2) infinite;
+}
+
+.cowboy-sprite-box.anim-hit svg {
+  animation: hitRecoil 0.45s steps(3) forwards;
+}
+
+@keyframes idleBob {
+  50% { transform: translateY(-3px); }
+}
+
+@keyframes hitRecoil {
+  0% { transform: translateX(0); }
+  40% { transform: translateX(-10px) rotate(-6deg); }
+  100% { transform: translateX(-6px); opacity: 0.75; }
+}
+
+.cowboy-plate {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--arcade-panel);
+  border: 3px solid var(--ink);
+  box-shadow: var(--shadow-sm);
+  padding: 3px 10px;
+  margin-top: 2px;
+}
+
+.cowboy-plate.is-me {
+  border-color: var(--gold);
+}
+
+.cowboy-plate-name {
+  font-weight: 700;
+  font-size: 0.84rem;
+  color: var(--on-arcade-panel);
+  max-width: 110px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cowboy-plate-score {
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: var(--gold);
+}
+
+/* Bottom Arcade Question Dock */
+.arena-dock {
+  background: var(--arcade-panel);
+  border-top: 4px solid var(--ink);
+  padding: 12px 18px 14px;
+}
+
+.arena-dock-inner {
+  max-width: 1060px;
+  margin: 0 auto;
+}
+
+.arena-q-text {
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--on-arcade-panel);
+  margin: 0 0 10px;
+  line-height: 1.38;
+}
+
+.arena-opts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (max-width: 720px) {
+  .arena-opts-grid { grid-template-columns: 1fr; }
+}
+
+.opt-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  padding: 10px 12px;
+  background: var(--parchment);
+  color: var(--on-parchment);
+  border: 4px solid var(--ink);
+  box-shadow: var(--shadow-md);
+  font-family: var(--font-body);
+  font-size: 0.94rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: none;
+}
+
+.opt-btn:hover:not(:disabled) {
+  background: #FFF9EC;
+}
+
+.opt-btn:active:not(:disabled) {
+  transform: translate(3px, 3px);
+  box-shadow: none;
+}
+
+.opt-btn.selected {
+  background: var(--gold);
+  color: var(--on-gold);
+}
+
+.opt-btn.correct {
+  background: var(--success);
+  color: var(--on-success);
+}
+
+.opt-btn.wrong {
+  background: var(--danger);
+  color: #FFF8EB;
+}
+
+.opt-key {
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--arcade-wood);
+  color: var(--gold);
+  border: 3px solid var(--ink);
+  font-family: var(--font-mono);
+  font-weight: 800;
+  font-size: 0.9rem;
+}
+
+/* Local 3P Compact Hotseat Strip */
+.hotseat-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+
+@media (max-width: 720px) {
+  .hotseat-strip { grid-template-columns: 1fr; }
+}
+
+.hs-strip-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 6px 8px;
+  background: var(--arcade-wood-dark);
+  border: 3px solid var(--ink);
+}
+
+.hs-strip-box.locked {
+  border-color: var(--gold);
+}
+
+.hs-mini-keys {
+  display: flex;
+  gap: 4px;
+}
+
+.hs-mini-btn {
+  padding: 4px 7px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 800;
+  background: var(--parchment);
+  color: var(--on-parchment);
+  border: 2px solid var(--ink);
+  cursor: pointer;
+}
+
+.hs-mini-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* 1-Line Reveal Footer */
+.reveal-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+  padding: 8px 12px;
+  background: var(--arcade-wood);
+  border: 3px solid var(--ink);
+}
+
+.reveal-summary-line {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+/* ==================== HIGH-NOON DUEL OVERLAY ==================== */
+#duelOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: rgba(20, 11, 8, 0.82);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+.duel-card {
+  max-width: 880px;
+  width: 100%;
+  padding: 20px;
+  background: var(--arcade-panel);
+  border: 4px solid var(--ink);
+  box-shadow: var(--shadow-lg);
+  text-align: center;
+}
+
+.duel-banner {
+  display: inline-block;
+  padding: 6px 16px;
+  background: var(--danger);
+  color: #FFF8EB;
+  border: 3px solid var(--ink);
+  box-shadow: var(--shadow-sm);
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.duel-arena-row {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 10px;
+  background: var(--arcade-wood-dark);
+  border: 4px solid var(--ink);
+  margin: 12px 0;
+}
+
+.duel-stamp {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3.3rem);
+  font-weight: 800;
+  color: var(--gold);
+  text-shadow: 3px 3px 0 var(--ink);
+}
+
+.draw-btn {
+  padding: 14px 28px;
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 800;
+  border: 4px solid var(--ink);
+  box-shadow: var(--shadow-md);
+  cursor: pointer;
+  transition: none;
+}
+
+.draw-btn.waiting {
+  background: var(--arcade-wood);
+  color: var(--parchment-dim);
+}
+
+.draw-btn.ready {
+  background: var(--danger);
+  color: #FFF8EB;
+  animation: blinkStep 0.35s steps(2) infinite;
+}
+
+/* ==================== SOLO PRACTICE & RESULT ==================== */
+.solo-wrap {
+  max-width: 1120px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 16px;
+  display: grid;
+  grid-template-columns: 1fr 270px;
+  gap: 16px;
+}
+
+@media (max-width: 880px) {
+  .solo-wrap { grid-template-columns: 1fr; }
+}
+
+.lecture-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+@media (max-width: 640px) {
+  .lecture-grid { grid-template-columns: 1fr; }
+}
+
+.lecture-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  background: var(--arcade-wood-dark);
+  border: 3px solid var(--ink);
+  cursor: pointer;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pill {
+  padding: 6px 12px;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.85rem;
+  border: 3px solid var(--ink);
+  background: var(--arcade-wood-dark);
+  color: var(--parchment-dim);
+  cursor: pointer;
+}
+
+.pill.active {
+  background: var(--gold);
+  color: var(--on-gold);
+}
+
+.nav-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 5px;
+}
+
+.nav-cell {
+  padding: 6px 0;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 800;
+  border: 2px solid var(--ink);
+  background: var(--arcade-wood-dark);
+  color: var(--parchment);
+  cursor: pointer;
+}
+
+.nav-cell.current { outline: 2px solid var(--gold); }
+.nav-cell.answered { background: var(--cactus-teal); color: #051F1C; }
+.nav-cell.ok { background: var(--success); color: var(--on-success); }
+.nav-cell.bad { background: var(--danger); color: #FFF8EB; }
+.nav-cell.flagged { box-shadow: inset 0 -4px 0 var(--gold); }
+
+/* Podium / Result Cards */
+.podium-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 14px 0;
+}
+
+@media (max-width: 720px) {
+  .podium-grid { grid-template-columns: 1fr; }
+}
+
+.wanted-card {
+  padding: 14px;
+  background: var(--parchment);
+  color: var(--on-parchment);
+  border: 4px solid var(--ink);
+  box-shadow: var(--shadow-md);
+  text-align: center;
+}
+
+.wanted-card.rank-1 {
+  background: var(--gold);
+  color: var(--on-gold);
+}
+
+.bar-row {
+  display: grid;
+  grid-template-columns: 220px 1fr 90px;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+  font-size: 0.86rem;
+}
+
+@media (max-width: 640px) {
+  .bar-row { grid-template-columns: 1fr; }
+}
+
+.bar-track {
+  height: 16px;
+  background: var(--arcade-wood-dark);
+  border: 3px solid var(--ink);
+}
+
+.bar-fill { height: 100%; }
+
+/* Native Modals */
+dialog.px-dialog {
+  padding: 0;
+  border: 4px solid var(--ink);
+  box-shadow: var(--shadow-lg);
+  background: var(--parchment);
+  color: var(--on-parchment);
+  max-width: min(720px, 94vw);
+  max-height: 90vh;
+}
+
+dialog.px-dialog::backdrop {
+  background: rgba(20, 11, 8, 0.78);
+}
+
+.dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  background: var(--arcade-wood);
+  color: var(--gold);
+  border-bottom: 4px solid var(--ink);
+}
+
+.dialog-body {
+  padding: 16px;
+  overflow-y: auto;
+  max-height: 75vh;
+}
+
+.flash-active {
+  animation: duelFlash 0.25s steps(2);
+}
+
+@keyframes duelFlash {
+  0% { filter: brightness(2.2); }
+  100% { filter: brightness(1); }
+}
 </style>
 </head>
 <body>
-<div class="container">
-  <header class="topbar">
-    <div class="brand">
-      <h1>🤠 Đấu Trường Cao Bồi — Trực Quan Hóa Dữ Liệu</h1>
-      <p>120 câu hỏi bẫy cao (15 câu/bài × 8 bài) &bull; Bắn súng cao bồi khi Conflict đáp án</p>
+<canvas id="worldCanvas" width="480" height="270"></canvas>
+<div class="crt-scanlines"></div>
+
+<div class="app-layer" id="appRoot">
+  <!-- GLOBAL HEADER (Hidden during immersive Arena gameplay, visible in Lobby/Solo/End) -->
+  <header class="top-bar" id="globalHeader">
+    <div class="brand-lockup">
+      <div class="brand-badge">SUNSET SHOWDOWN</div>
+      <div class="brand-sub">Trực Quan Hóa Dữ Liệu • 120 Câu</div>
     </div>
-    <div class="topbar-actions">
-      <button id="soundBtn" class="btn btn-sm" type="button">🔊 Âm thanh: Bật</button>
-      <button id="themeBtn" class="btn btn-sm" type="button">🌙 Giao diện tối</button>
-      <button id="homeBtn" class="btn btn-sm hidden" type="button">🏠 Về sảnh chính</button>
+    <div class="top-actions">
+      <button type="button" class="px-icon-btn" id="globalSoundBtn" title="Âm thanh">🔊</button>
+      <button type="button" class="px-icon-btn" id="globalHelpBtn" title="Luật chơi">?</button>
+      <button type="button" class="px-btn px-btn-dark hidden" id="homeBtn" style="padding:6px 12px;">⌂ Sảnh</button>
     </div>
   </header>
 
-  <!-- HOME / MODE TABS -->
-  <section id="homeScreen">
-    <div class="mode-tabs">
-      <button class="mode-tab active" data-tab="online" type="button">
-        <span class="mt-title">🤠 Đấu 3 Người Online (Mã Phòng)</span>
-        <span class="mt-desc">3 máy / điện thoại kết nối qua WebRTC PeerJS. Đụng độ đáp án → Đọ súng cao bồi!</span>
-      </button>
-      <button class="mode-tab" data-tab="local" type="button">
-        <span class="mt-title">🎮 Đấu 3 Người Trên 1 Máy (Offline)</span>
-        <span class="mt-desc">Chơi chung 1 laptop bằng 3 cụm phím riêng (QWER / UIOP / 1234). Không cần mạng!</span>
-      </button>
-      <button class="mode-tab" data-tab="solo" type="button">
-        <span class="mt-title">📖 Tự Ôn Tập 1 Người (Offline)</span>
-        <span class="mt-desc">Luyện 120 câu theo chương, câu đọc biểu đồ, xem giải thích & thống kê tỷ lệ đúng.</span>
-      </button>
+  <!-- ==================== 1. ARCADE LOBBY ==================== -->
+  <main id="homeScreen" class="home-wrap">
+    <div class="hero-sign">
+      <h1 class="px-title">ĐẤU TRƯỜNG CAO BỒI 16-BIT</h1>
+      <p>Chọn chế độ chơi: Đấu 3 người Online, Đấu 3 người chung 1 bàn phím, hoặc Tự luyện 120 câu hỏi bẫy.</p>
     </div>
 
-    <!-- TAB 1: ONLINE P2P LOBBY -->
-    <div id="tabOnline" class="card">
-      <div id="onlineConnectPane" class="grid-2">
-        <div>
-          <div class="section-title">Thông tin Cao Bồi của bạn</div>
-          <div class="option-group">
-            <label class="group-lbl">Tên hiển thị</label>
-            <input id="pNameInput" class="input" maxlength="16" placeholder="Ví dụ: Cao Bồi Sang" value="Cao Bồi 1">
+    <div class="mode-tabs">
+      <button type="button" class="mode-tab active" data-tab="online">🌐 3P ONLINE</button>
+      <button type="button" class="mode-tab" data-tab="local">🎮 3P LOCAL (1 MÁY)</button>
+      <button type="button" class="mode-tab" data-tab="solo">🎯 1P TỰ LUYỆN</button>
+    </div>
+
+    <!-- TAB: 3P ONLINE -->
+    <section id="tabOnline" class="px-box lobby-card">
+      <div id="onlineConnectPane">
+        <div class="form-grid-2" style="margin-bottom:14px;">
+          <div>
+            <label class="field-label">Tên Cao Bồi</label>
+            <input id="pNameInput" class="px-input" style="width:100%;" value="Cao Bồi 1" maxlength="16">
           </div>
-          <div class="option-group">
-            <label class="group-lbl">Chọn màu mũ Cao Bồi</label>
-            <div class="hat-row" id="hatPicker">
-              <button class="hat-chip active" data-color="#dc2626" style="background:#dc2626" type="button"></button>
-              <button class="hat-chip" data-color="#2563eb" style="background:#2563eb" type="button"></button>
-              <button class="hat-chip" data-color="#059669" style="background:#059669" type="button"></button>
-              <button class="hat-chip" data-color="#d97706" style="background:#d97706" type="button"></button>
-              <button class="hat-chip" data-color="#7c3aed" style="background:#7c3aed" type="button"></button>
+          <div>
+            <label class="field-label">Màu Mũ & Khăn</label>
+            <div class="hat-picker" id="hatPicker">
+              <button type="button" class="hat-chip active" data-color="#E63946" style="background:#E63946;" title="Đỏ">🤠</button>
+              <button type="button" class="hat-chip" data-color="#2563EB" style="background:#2563EB;" title="Xanh dương">🤠</button>
+              <button type="button" class="hat-chip" data-color="#18A999" style="background:#18A999;" title="Ngọc">🤠</button>
+              <button type="button" class="hat-chip" data-color="#FFD13B" style="background:#FFD13B;" title="Vàng">🤠</button>
             </div>
           </div>
-          <div style="padding:12px; border-radius:10px; background:var(--cowboy-soft); font-size:0.84rem; margin-top:8px;">
-            <strong>Luật Đấu Súng Cao Bồi (Conflict):</strong><br>
-            • Đồng thuận: Cùng đúng <strong>+100đ</strong> (+ thưởng tốc độ tối đa +20đ).<br>
-            • <strong>Conflict 2 phe:</strong> 2 đại diện đọ súng 1v1.<br>
-            • <strong>Conflict 3 phe:</strong> Đấu 2 hiệp — 2 người chậm hơn bắn Hiệp 1, <strong>người qua vòng</strong> bắn Hiệp 2 với người nhanh nhất!<br>
-            • <strong>Thưởng/Phạt Sheriff:</strong> Thắng súng & chốt <strong>ĐÚNG +200đ</strong>; thắng súng nhưng chốt <strong>SAI −75đ</strong> (ai bị bắn nhưng chọn ĐÚNG vẫn nhận <strong>+100đ</strong>!).
-          </div>
         </div>
-
-        <div>
-          <div class="section-title">Tạo phòng hoặc Vào phòng</div>
-          <div style="padding:14px; border:1px solid var(--border); border-radius:10px; background:var(--surface-2); margin-bottom:14px;">
-            <div style="font-weight:700; margin-bottom:6px;">🏠 Làm Chủ Phòng (Host)</div>
-            <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:10px;">Tạo mã phòng 5 ký tự để 2 bạn khác nhập vào từ điện thoại/laptop.</p>
-            <button id="createRoomBtn" class="btn btn-primary" style="width:100%; justify-content:center;" type="button">✨ Tạo Phòng Mới</button>
+        <div class="form-grid-2">
+          <div class="px-wood" style="padding:14px;">
+            <div class="px-title" style="font-size:1.3rem; color:var(--gold); margin-bottom:6px;">TẠO PHÒNG MỚI</div>
+            <p style="font-size:0.85rem; color:var(--parchment-dim); margin:0 0 12px;">Làm Chủ phòng, nhận mã 5 ký tự mời bạn bè.</p>
+            <button type="button" class="px-btn px-btn-gold" id="createRoomBtn" style="width:100%;">🤠 Tạo Phòng Đấu</button>
           </div>
-
-          <div style="padding:14px; border:1px solid var(--border); border-radius:10px; background:var(--surface-2);">
-            <div style="font-weight:700; margin-bottom:6px;">🚪 Vào Phòng Có Sẵn</div>
+          <div class="px-wood" style="padding:14px;">
+            <div class="px-title" style="font-size:1.3rem; color:var(--gold); margin-bottom:6px;">VÀO PHÒNG BẠN</div>
             <div style="display:flex; gap:8px;">
-              <input id="joinCodeInput" class="input" maxlength="5" placeholder="Nhập mã 5 ký tự (vd: K9M2X)" style="text-transform:uppercase; font-weight:700; letter-spacing:2px;">
-              <button id="joinRoomBtn" class="btn btn-accent" type="button" style="white-space:nowrap;">Vào phòng</button>
+              <input id="joinCodeInput" class="px-input px-mono" style="width:100%; text-transform:uppercase;" placeholder="MÃ (VD: K9M2X)" maxlength="6">
+              <button type="button" class="px-btn px-btn-orange" id="joinRoomBtn">Vào</button>
             </div>
-            <p id="onlineStatusMsg" style="font-size:0.82rem; color:var(--text-muted); margin-top:8px;"></p>
           </div>
         </div>
+        <div id="onlineStatusMsg" style="margin-top:10px; font-weight:700; color:var(--gold); font-size:0.9rem;"></div>
       </div>
 
-      <!-- Waiting Room -->
       <div id="onlineLobbyPane" class="hidden">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:16px;">
+        <div class="room-code-banner">
           <div>
-            <div style="font-size:0.82rem; color:var(--text-muted); font-weight:700;">MÃ PHÒNG ĐẤU TRƯỜNG</div>
-            <div style="display:flex; align-items:center; gap:10px; margin-top:4px; flex-wrap:wrap;">
-              <span id="lobbyRoomCode" class="room-code-box">-----</span>
-              <button id="copyCodeBtn" class="btn btn-sm" type="button">📋 Copy Mã</button>
-              <button id="copyLinkBtn" class="btn btn-sm" type="button">🔗 Copy Link Mời</button>
-            </div>
+            <div class="field-label" style="margin-bottom:2px;">MÃ PHÒNG P2P</div>
+            <div class="room-code-big" id="lobbyRoomCode">-----</div>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button id="addBotBtn" class="btn btn-sm btn-warn hidden" type="button">🤖 Thêm Bot Cao Bồi</button>
-            <button id="leaveRoomBtn" class="btn btn-sm" type="button">🚪 Rời phòng</button>
+            <button type="button" class="px-btn" id="copyCodeBtn">📋 Copy Mã</button>
+            <button type="button" class="px-btn" id="copyLinkBtn">🔗 Copy Link</button>
+            <button type="button" class="px-btn px-btn-danger" id="leaveRoomBtn">Thoát</button>
           </div>
         </div>
 
-        <div class="section-title">Người chơi trong phòng (tối đa 3 cao bồi)</div>
-        <div id="lobbyPlayersBar" class="players-bar"></div>
+        <div id="lobbyPlayersBar" class="lobby-roster"></div>
 
-        <div id="hostSettingsBox" class="hidden" style="margin-top:14px; padding-top:14px; border-top:1px solid var(--border);">
-          <div class="grid-3">
-            <div class="option-group">
-              <label class="group-lbl">Dạng câu hỏi</label>
-              <select id="arenaTypeSelect">
+        <div id="hostSettingsBox" class="px-wood" style="padding:12px; margin-bottom:12px;">
+          <div class="form-grid-3">
+            <div>
+              <label class="field-label">Loại câu hỏi</label>
+              <select id="arenaTypeSelect" class="px-select" style="width:100%;">
                 <option value="all">Tất cả (120 câu)</option>
-                <option value="visual">📊 Chỉ câu đọc biểu đồ (16 câu)</option>
+                <option value="visual">Chỉ câu biểu đồ (16)</option>
+                <option value="Vận dụng">Vận dụng & Bẫy</option>
                 <option value="Cơ bản">Cơ bản</option>
-                <option value="Vận dụng">Vận dụng</option>
               </select>
             </div>
-            <div class="option-group">
-              <label class="group-lbl">Số câu mỗi trận</label>
-              <select id="arenaCountSelect">
-                <option value="10">10 câu (nhanh)</option>
-                <option value="15" selected>15 câu (chuẩn)</option>
-                <option value="20">20 câu</option>
-                <option value="30">30 câu</option>
+            <div>
+              <label class="field-label">Số vòng</label>
+              <select id="arenaCountSelect" class="px-select" style="width:100%;">
+                <option value="6">6 câu (1 băng đạn)</option>
+                <option value="12" selected>12 câu (2 băng đạn)</option>
+                <option value="18">18 câu</option>
               </select>
             </div>
-            <div class="option-group">
-              <label class="group-lbl">Thời gian trả lời / câu</label>
-              <select id="arenaTimeSelect">
+            <div>
+              <label class="field-label">Thời gian / câu</label>
+              <select id="arenaTimeSelect" class="px-select" style="width:100%;">
                 <option value="15">15 giây</option>
                 <option value="20" selected>20 giây</option>
                 <option value="30">30 giây</option>
               </select>
             </div>
           </div>
-          <button id="startOnlineMatchBtn" class="btn btn-primary" style="width:100%; justify-content:center; padding:12px;" type="button">
-            🚀 Bắt đầu Trận Đấu Cao Bồi!
-          </button>
         </div>
-        <div id="guestWaitMsg" class="hidden" style="text-align:center; padding:14px; font-weight:600; color:var(--text-muted);">
-          ⏳ Đang chờ Chủ phòng thiết lập và bấm bắt đầu trận đấu...
-        </div>
-      </div>
-    </div>
 
-    <!-- TAB 2: LOCAL 3-PLAYER HOTSEAT -->
-    <div id="tabLocal" class="card hidden">
-      <div class="section-title">Thiết lập 3 Cao Bồi chơi chung 1 máy (100% Offline)</div>
-      <div class="grid-3" style="margin-bottom:14px;">
-        <div class="hs-box">
-          <strong style="color:#dc2626;">Cao Bồi 1 (Trái)</strong>
-          <input id="hsName0" class="input" style="margin-top:6px;" value="Cao Bồi 1" maxlength="14">
-          <div class="p-sub" style="margin-top:6px;">Chọn đáp án: <code>Q / W / E / R</code><br>Bắn súng: <code>A</code></div>
-        </div>
-        <div class="hs-box">
-          <strong style="color:#2563eb;">Cao Bồi 2 (Giữa)</strong>
-          <input id="hsName1" class="input" style="margin-top:6px;" value="Cao Bồi 2" maxlength="14">
-          <div class="p-sub" style="margin-top:6px;">Chọn đáp án: <code>U / I / O / P</code><br>Bắn súng: <code>A</code> (trái) hoặc <code>L</code> (phải)</div>
-        </div>
-        <div class="hs-box">
-          <strong style="color:#059669;">Cao Bồi 3 (Phải)</strong>
-          <input id="hsName2" class="input" style="margin-top:6px;" value="Cao Bồi 3" maxlength="14">
-          <div class="p-sub" style="margin-top:6px;">Chọn đáp án: <code>1 / 2 / 3 / 4</code><br>Bắn súng: <code>L</code></div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+          <button type="button" class="px-btn px-btn-teal" id="addBotBtn">🤖 + Thêm Bot</button>
+          <button type="button" class="px-btn px-btn-gold" id="startOnlineMatchBtn" style="flex:1;">🔫 BẮT ĐẦU TRẬN ĐẤU</button>
+          <span id="guestWaitMsg" class="hidden" style="color:var(--gold); font-weight:700;">⏳ Đang chờ Chủ phòng bắt đầu...</span>
         </div>
       </div>
-      <div class="grid-3">
-        <div class="option-group">
-          <label class="group-lbl">Dạng câu hỏi</label>
-          <select id="localTypeSelect">
+    </section>
+
+    <!-- TAB: 3P LOCAL -->
+    <section id="tabLocal" class="px-box lobby-card hidden">
+      <div class="form-grid-3" style="margin-bottom:14px;">
+        <div class="px-wood" style="padding:10px;">
+          <label class="field-label" style="color:#FF7B85;">Cao Bồi 1 • Q W E R | Bắn [A]</label>
+          <input id="hsName0" class="px-input" style="width:100%;" value="Cao Bồi Đỏ" maxlength="14">
+        </div>
+        <div class="px-wood" style="padding:10px;">
+          <label class="field-label" style="color:#7CC4FF;">Cao Bồi 2 • U I O P | Bắn [L]</label>
+          <input id="hsName1" class="px-input" style="width:100%;" value="Cao Bồi Xanh" maxlength="14">
+        </div>
+        <div class="px-wood" style="padding:10px;">
+          <label class="field-label" style="color:#6FFFE9;">Cao Bồi 3 • 1 2 3 4 | [A]/[L]</label>
+          <input id="hsName2" class="px-input" style="width:100%;" value="Cao Bồi Ngọc" maxlength="14">
+        </div>
+      </div>
+      <div class="form-grid-3" style="margin-bottom:14px;">
+        <div>
+          <label class="field-label">Bộ câu hỏi</label>
+          <select id="localTypeSelect" class="px-select" style="width:100%;">
             <option value="all">Tất cả (120 câu)</option>
-            <option value="visual">📊 Chỉ câu đọc biểu đồ (16 câu)</option>
-            <option value="Cơ bản">Cơ bản</option>
-            <option value="Vận dụng">Vận dụng</option>
+            <option value="visual">Chỉ câu biểu đồ (16)</option>
+            <option value="Vận dụng">Vận dụng & Bẫy</option>
           </select>
         </div>
-        <div class="option-group">
-          <label class="group-lbl">Số câu mỗi trận</label>
-          <select id="localCountSelect">
-            <option value="10">10 câu</option>
-            <option value="15" selected>15 câu</option>
-            <option value="20">20 câu</option>
-            <option value="30">30 câu</option>
+        <div>
+          <label class="field-label">Số câu</label>
+          <select id="localCountSelect" class="px-select" style="width:100%;">
+            <option value="6">6 câu</option>
+            <option value="12" selected>12 câu</option>
+            <option value="18">18 câu</option>
           </select>
         </div>
-        <div class="option-group">
-          <label class="group-lbl">Thời gian / câu</label>
-          <select id="localTimeSelect">
+        <div>
+          <label class="field-label">Thời gian / câu</label>
+          <select id="localTimeSelect" class="px-select" style="width:100%;">
+            <option value="15">15 giây</option>
             <option value="20" selected>20 giây</option>
             <option value="30">30 giây</option>
-            <option value="45">45 giây</option>
           </select>
         </div>
       </div>
-      <button id="startLocalMatchBtn" class="btn btn-primary" style="width:100%; justify-content:center; padding:12px;" type="button">
-        🎮 Bắt đầu Chơi Chung 1 Máy!
-      </button>
-    </div>
+      <button type="button" class="px-btn px-btn-gold" id="startLocalMatchBtn" style="width:100%; font-size:1.1rem;">🔫 BẮT ĐẦU ĐẤU 3 NGƯỜI</button>
+    </section>
 
-    <!-- TAB 3: SOLO PRACTICE -->
-    <div id="tabSolo" class="card hidden">
-      <div class="grid-2">
-        <div>
-          <div class="section-title">
-            <span>1. Chọn chương / bài giảng</span>
-            <span>
-              <button id="selectAllBtn" class="btn btn-sm" type="button">Chọn tất cả</button>
-              <button id="deselectAllBtn" class="btn btn-sm" type="button">Bỏ chọn</button>
-            </span>
-          </div>
-          <div id="lectureList" class="lecture-list"></div>
-        </div>
-        <div>
-          <div class="section-title"><span>2. Thiết lập bài ôn</span></div>
-          <div class="option-group">
-            <label class="group-lbl">Lọc dạng câu hỏi</label>
-            <div class="pill-row" id="typePills">
-              <button class="pill active" data-type="all" type="button">Tất cả (120)</button>
-              <button class="pill" data-type="visual" type="button">📊 Có hình (16)</button>
-              <button class="pill" data-type="Cơ bản" type="button">Cơ bản</button>
-              <button class="pill" data-type="Vận dụng" type="button">Vận dụng</button>
-            </div>
-          </div>
-          <div class="option-group">
-            <label class="group-lbl">Chế độ</label>
-            <div class="pill-row" id="modePills">
-              <button class="pill active" data-mode="practice" type="button">Ôn tập (xem đáp án ngay)</button>
-              <button class="pill" data-mode="exam" type="button">Thi thử (bấm giờ)</button>
-            </div>
-          </div>
-          <div class="option-group">
-            <label class="group-lbl">Số lượng câu hỏi</label>
-            <div class="pill-row" id="countPills">
-              <button class="pill" data-count="20" type="button">20 câu</button>
-              <button class="pill" data-count="40" type="button">40 câu</button>
-              <button class="pill" data-count="60" type="button">60 câu</button>
-              <button class="pill active" data-count="120" type="button">Tất cả (120)</button>
-            </div>
-          </div>
-          <div class="option-group">
-            <div class="toggle-row"><span>Xáo trộn thứ tự câu hỏi</span><input type="checkbox" id="shuffleQ" checked></div>
-            <div class="toggle-row"><span>Xáo trộn thứ tự đáp án A/B/C/D</span><input type="checkbox" id="shuffleOpt" checked></div>
-          </div>
-          <button id="startSoloBtn" class="btn btn-primary" style="width:100%; justify-content:center; padding:12px;" type="button">
-            📖 Bắt đầu Tự Ôn Tập
-          </button>
-          <p id="setupInfo" style="font-size:0.82rem; color:var(--text-muted); margin-top:8px; text-align:center;"></p>
+    <!-- TAB: 1P SOLO -->
+    <section id="tabSolo" class="px-box lobby-card hidden">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <span class="field-label" style="margin:0;">Chọn bài giảng (8 bài × 15 câu)</span>
+        <div style="display:flex; gap:6px;">
+          <button type="button" class="pill" id="selectAllBtn">Tất cả</button>
+          <button type="button" class="pill" id="deselectAllBtn">Bỏ chọn</button>
         </div>
       </div>
-    </div>
-  </section>
+      <div id="lectureList" class="lecture-grid" style="margin-bottom:12px;"></div>
 
-  <!-- ARENA MATCH SCREEN (ONLINE P2P & LOCAL HOTSEAT) -->
+      <div class="form-grid-3" style="margin-bottom:12px;">
+        <div>
+          <span class="field-label">Loại</span>
+          <div class="pill-row" id="typePills">
+            <button type="button" class="pill active" data-type="all">Tất cả</button>
+            <button type="button" class="pill" data-type="visual">Biểu đồ</button>
+            <button type="button" class="pill" data-type="Cơ bản">Cơ bản</button>
+            <button type="button" class="pill" data-type="Vận dụng">Vận dụng</button>
+          </div>
+        </div>
+        <div>
+          <span class="field-label">Chế độ</span>
+          <div class="pill-row" id="modePills">
+            <button type="button" class="pill active" data-mode="practice">Luyện tập</button>
+            <button type="button" class="pill" data-mode="exam">Thi thử</button>
+          </div>
+        </div>
+        <div>
+          <span class="field-label">Số câu</span>
+          <div class="pill-row" id="countPills">
+            <button type="button" class="pill" data-count="15">15</button>
+            <button type="button" class="pill" data-count="30">30</button>
+            <button type="button" class="pill" data-count="60">60</button>
+            <button type="button" class="pill active" data-count="120">120</button>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <div style="display:flex; gap:14px; font-size:0.86rem; font-weight:600;">
+          <label><input type="checkbox" id="shuffleQ" checked> Trộn câu</label>
+          <label><input type="checkbox" id="shuffleOpt" checked> Trộn đáp án</label>
+        </div>
+        <span id="setupInfo" style="font-size:0.85rem; color:var(--gold); font-weight:700;"></span>
+        <button type="button" class="px-btn px-btn-gold" id="startSoloBtn">🎯 Bắt Đầu Ôn Tập</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 2. OPTION B: IMMERSIVE ARENA HUD ==================== -->
   <section id="arenaScreen" class="hidden">
-    <div id="arenaPlayersBar" class="players-bar"></div>
-
-    <div class="card">
-      <div class="progress-wrap"><div id="arenaProgress" class="progress-bar"></div></div>
-      <div class="q-meta">
-        <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
-          <span id="arenaLecBadge" class="badge">Bài 1</span>
-          <span id="arenaRoundBadge" class="badge badge-diff">Câu 1/15</span>
-          <span id="arenaImgBadge" class="badge badge-img hidden">📊 Đọc biểu đồ</span>
-        </div>
-        <div id="arenaTimerBadge" style="font-weight:800; font-size:1rem; color:var(--danger);">⏱ 20s</div>
+    <!-- TOP HUD BAR -->
+    <div class="arena-hud-top">
+      <div class="hud-cluster">
+        <!-- 6-Chamber Revolver Cylinder -->
+        <svg id="revolverSvg" width="38" height="38" viewBox="0 0 24 24" shape-rendering="crispEdges">
+          <circle cx="12" cy="12" r="10" fill="#3D1E14" stroke="#140B08" stroke-width="2"/>
+          <circle cx="12" cy="5" r="2.2" fill="#FFD13B" class="rev-chamber"/>
+          <circle cx="18" cy="8.5" r="2.2" fill="#FFD13B" class="rev-chamber"/>
+          <circle cx="18" cy="15.5" r="2.2" fill="#FFD13B" class="rev-chamber"/>
+          <circle cx="12" cy="19" r="2.2" fill="#FFD13B" class="rev-chamber"/>
+          <circle cx="6" cy="15.5" r="2.2" fill="#FFD13B" class="rev-chamber"/>
+          <circle cx="6" cy="8.5" r="2.2" fill="#FFD13B" class="rev-chamber"/>
+          <circle cx="12" cy="12" r="2" fill="#140B08"/>
+        </svg>
+        <span class="hud-pill hud-pill-gold px-mono" id="arenaRoundBadge">1/12</span>
+        <span class="hud-pill" id="arenaLecBadge">B1</span>
       </div>
 
-      <!-- Phase: Question -->
-      <div id="arenaQuestionPane">
-        <div id="arenaQText" class="q-text"></div>
-        <div id="arenaQFigure" class="q-figure hidden">
-          <img id="arenaQFigureImg" src="" alt="Biểu đồ minh họa">
-          <div class="q-figure-hint">Bấm vào hình để phóng to</div>
-        </div>
-
-        <!-- Online options -->
-        <div id="arenaOnlineOpts" class="options-list"></div>
-
-        <!-- Local 3-player secret controls -->
-        <div id="arenaLocalControls" class="hidden">
-          <div id="arenaStaticOpts" class="options-list" style="margin-bottom:10px;"></div>
-          <div class="hotseat-grid" id="hotseatGrid"></div>
-        </div>
+      <!-- Dynamite Fuse Timer -->
+      <div class="dynamite-box">
+        <span style="font-size:1.1rem;">🧨</span>
+        <div class="fuse-track"><div class="fuse-fill" id="arenaFuseFill"></div></div>
+        <span class="px-mono" id="arenaTimerBadge" style="color:var(--gold); min-width:34px;">20s</span>
       </div>
 
-      <!-- Phase: Cowboy Duel -->
-      <div id="arenaDuelPane" class="hidden">
-        <div class="duel-arena">
-          <div class="tumbleweed">🌵</div>
-          <div class="duel-banner">
-            <h2 id="duelHeadline">🤠 ĐỤNG ĐỘ ĐÁP ÁN! BẮN SÚNG CAO BỒI!</h2>
-            <p id="duelSubline">Chờ hiệu lệnh DRAW! — Bấm sớm bị xử CƯỚP CÒ thua ngay!</p>
-          </div>
-
-          <div class="duel-stage">
-            <div id="duelLeftSlot" class="cowboy-slot">
-              <div id="duelLeftSvg"></div>
-              <div id="duelLeftName" class="cowboy-name">P1</div>
-              <div id="duelLeftChoice" class="cowboy-choice">Chốt: A</div>
-            </div>
-
-            <div class="duel-center">
-              <div id="duelCenterMsg" style="font-weight:800; font-size:1.1rem; margin-bottom:10px; text-shadow:0 2px 6px rgba(0,0,0,0.6);"></div>
-              <button id="duelShootBtn" class="draw-btn waiting hidden" type="button">⏳ KHOAN RÚT SÚNG...</button>
-              <div id="localDuelBtns" class="hidden" style="display:flex; gap:14px; flex-wrap:wrap; justify-content:center;">
-                <button id="localShootLeftBtn" class="draw-btn waiting" type="button">Trái: phím [A]</button>
-                <button id="localShootRightBtn" class="draw-btn waiting" type="button">Phải: phím [L]</button>
-              </div>
-            </div>
-
-            <div id="duelRightSlot" class="cowboy-slot">
-              <div id="duelRightSvg"></div>
-              <div id="duelRightName" class="cowboy-name">P2</div>
-              <div id="duelRightChoice" class="cowboy-choice">Chốt: B</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Phase: Round Reveal -->
-      <div id="arenaRevealPane" class="hidden" style="margin-top:14px;">
-        <div id="arenaRevealSummary" class="explanation-box"></div>
-        <div id="arenaRevealExp" class="explanation-box" style="margin-top:10px;"></div>
-        <div style="margin-top:14px; text-align:right;">
-          <button id="arenaNextBtn" class="btn btn-primary hidden" type="button">Câu tiếp theo →</button>
-        </div>
+      <div class="hud-cluster">
+        <button type="button" class="px-icon-btn" id="arenaSoundBtn" title="Âm thanh">🔊</button>
+        <button type="button" class="px-icon-btn" id="arenaHelpBtn" title="Luật chơi">?</button>
+        <button type="button" class="px-icon-btn" id="arenaExitBtn" title="Về sảnh">⌂</button>
       </div>
     </div>
-  </section>
 
-  <!-- ARENA FINAL PODIUM -->
-  <section id="arenaEndScreen" class="hidden card">
-    <div style="text-align:center; padding-bottom:16px; border-bottom:1px solid var(--border);">
-      <div style="font-size:2.4rem;">🏆</div>
-      <h2 id="podiumWinnerTitle" style="font-size:1.6rem; color:var(--primary); font-weight:900;">NHÀ VÔ ĐỊCH MIỀN VIỄN TÂY</h2>
-      <p style="color:var(--text-muted); font-size:0.9rem;">Tổng kết bảng xếp hạng 3 Cao Bồi</p>
-    </div>
-    <div id="podiumStandings" class="players-bar" style="margin-top:16px;"></div>
-    <div style="margin-top:18px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
-      <button id="arenaPlayAgainBtn" class="btn btn-primary" type="button">🔄 Đấu trận mới</button>
-      <button id="arenaReviewBtn" class="btn" type="button">📋 Xem lại đáp án trận đấu</button>
-    </div>
-    <div id="arenaEndReviewList" class="hidden" style="margin-top:16px;"></div>
-  </section>
+    <!-- MID-STAGE: CHART FRAME (IF ANY) + 3 PIXEL COWBOYS -->
+    <div class="arena-stage">
+      <div id="arenaQFigure" class="stage-chart-frame hidden" title="Bấm để phóng to">
+        <img id="arenaQFigureImg" src="" alt="Biểu đồ câu hỏi">
+        <span class="stage-chart-zoom">🔍 Phóng to</span>
+      </div>
 
-  <!-- SOLO QUIZ SCREEN -->
-  <section id="quizScreen" class="hidden">
-    <div class="quiz-layout">
-      <div class="card">
-        <div class="progress-wrap"><div id="progressBar" class="progress-bar"></div></div>
-        <div class="q-meta">
-          <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
-            <span id="qLectureBadge" class="badge">Bài 1</span>
-            <span id="qDiffBadge" class="badge badge-diff">Cơ bản</span>
-            <span id="qImgBadge" class="badge badge-img hidden">📊 Đọc biểu đồ</span>
-          </div>
-          <div style="display:flex; gap:10px; align-items:center;">
-            <span id="timerText" style="font-weight:700; font-size:0.9rem; color:var(--primary);">⏱ 00:00</span>
-            <button id="flagBtn" class="btn btn-sm" type="button">🚩 Đánh dấu</button>
-          </div>
-        </div>
-        <div id="qTitle" class="q-text"></div>
-        <div id="qFigure" class="q-figure hidden">
-          <img id="qFigureImg" src="" alt="Biểu đồ minh họa">
-          <div class="q-figure-hint">Bấm vào hình để phóng to</div>
-        </div>
-        <div id="optionsContainer" class="options-list"></div>
-        <div id="explanationBox" class="explanation-box hidden"></div>
-        <div style="display:flex; justify-content:space-between; margin-top:18px; gap:10px; flex-wrap:wrap;">
+      <div class="cowboy-lineup" id="arenaStageLineup"></div>
+    </div>
+
+    <!-- BOTTOM ARCADE HUD DOCK -->
+    <div class="arena-dock">
+      <div class="arena-dock-inner">
+        <p class="arena-q-text" id="arenaQText"></p>
+
+        <!-- Online / Static Options Grid -->
+        <div id="arenaOptsGrid" class="arena-opts-grid"></div>
+
+        <!-- Local 3P Compact Hotseat Key Strip -->
+        <div id="arenaLocalStrip" class="hotseat-strip hidden"></div>
+
+        <!-- Reveal 1-Line Summary + Detail Modal Button -->
+        <div id="arenaRevealBar" class="reveal-bar hidden">
+          <div class="reveal-summary-line" id="arenaRevealSummary"></div>
           <div style="display:flex; gap:8px;">
-            <button id="prevBtn" class="btn" type="button">← Câu trước</button>
-            <button id="nextBtn" class="btn btn-primary" type="button">Câu tiếp →</button>
+            <button type="button" class="px-btn" id="arenaDetailBtn" style="padding:6px 12px;">📖 Chi tiết</button>
+            <button type="button" class="px-btn px-btn-gold" id="arenaNextBtn" style="padding:6px 14px;">Câu tiếp →</button>
           </div>
-          <button id="submitBtn" class="btn btn-accent" type="button">Nộp bài & Xem kết quả</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== HIGH-NOON DUEL OVERLAY ==================== -->
+  <div id="duelOverlay" class="hidden">
+    <div class="duel-card">
+      <div class="duel-banner" id="duelHeadline">⚔️ ĐỌ SÚNG CAO BỒI!</div>
+      <div id="duelSubline" style="font-size:0.9rem; color:var(--parchment-dim); font-weight:600;"></div>
+
+      <div class="duel-arena-row">
+        <div id="duelLeftSlot" class="cowboy-actor" style="margin:0 auto;">
+          <div class="head-puff-slot" id="duelLeftPuff"></div>
+          <div class="cowboy-sprite-box anim-idle" id="duelLeftSvg"></div>
+          <div class="cowboy-plate">
+            <span class="cowboy-plate-name" id="duelLeftName"></span>
+            <span class="cowboy-plate-score" id="duelLeftChoice"></span>
+          </div>
+        </div>
+
+        <div>
+          <div class="duel-stamp" id="duelCenterStamp">CHỜ...</div>
+          <div id="duelCenterSub" class="px-mono" style="font-size:0.9rem; color:var(--parchment);"></div>
+        </div>
+
+        <div id="duelRightSlot" class="cowboy-actor" style="margin:0 auto;">
+          <div class="head-puff-slot" id="duelRightPuff"></div>
+          <div class="cowboy-sprite-box anim-idle" id="duelRightSvg"></div>
+          <div class="cowboy-plate">
+            <span class="cowboy-plate-name" id="duelRightName"></span>
+            <span class="cowboy-plate-score" id="duelRightChoice"></span>
+          </div>
         </div>
       </div>
 
-      <aside class="card">
-        <div class="section-title" style="margin-bottom:4px;">
-          <span>Danh sách câu</span>
-          <span id="answeredCount" style="font-size:0.82rem; color:var(--text-muted);">0/0</span>
+      <button type="button" id="duelShootBtn" class="draw-btn waiting hidden">⏳ KHOAN RÚT SÚNG...</button>
+      <div id="localDuelBtns" class="hidden" style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+        <button type="button" id="localShootLeftBtn" class="draw-btn waiting">[A] Bắn Trái</button>
+        <button type="button" id="localShootRightBtn" class="draw-btn waiting">[L] Bắn Phải</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 3. WANTED POSTER PODIUM (ARENA END) ==================== -->
+  <section id="arenaEndScreen" class="home-wrap hidden">
+    <div class="px-box lobby-card" style="text-align:center;">
+      <div class="px-title" id="podiumWinnerTitle" style="font-size:2.1rem; color:var(--gold);">🏆 VÔ ĐỊCH MIỀN VIỄN TÂY!</div>
+      <div id="podiumStandings" class="podium-grid"></div>
+      <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:10px;">
+        <button type="button" class="px-btn" id="arenaReviewBtn">📋 Xem Lại Đáp Án</button>
+        <button type="button" class="px-btn px-btn-gold" id="arenaPlayAgainBtn">🤠 Về Sảnh Chơi Lại</button>
+      </div>
+      <div id="arenaEndReviewList" class="hidden" style="text-align:left; margin-top:16px; max-height:360px; overflow-y:auto;"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. 1P SOLO QUIZ & RESULT ==================== -->
+  <section id="quizScreen" class="hidden">
+    <div class="solo-wrap">
+      <div class="px-box" style="padding:18px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <div style="display:flex; gap:8px; align-items:center;">
+            <span class="hud-pill hud-pill-gold" id="qDiffBadge">Câu 1/120</span>
+            <span class="hud-pill" id="qLectureBadge">Bài 1</span>
+            <span class="hud-pill hidden" id="qImgBadge" style="background:var(--cactus-teal); color:#051F1C;">📊 Biểu đồ</span>
+          </div>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <span class="px-mono" id="timerText" style="color:var(--gold);">00:00</span>
+            <button type="button" class="px-btn" id="flagBtn" style="padding:4px 10px;">🏳️</button>
+          </div>
+        </div>
+
+        <p id="qTitle" style="font-size:1.1rem; font-weight:700; margin:0 0 12px;"></p>
+
+        <div id="qFigure" class="hidden" style="margin-bottom:12px; text-align:center;">
+          <img id="qFigureImg" src="" alt="Biểu đồ" style="max-height:220px; max-width:100%; background:#FFF; border:4px solid var(--ink); cursor:pointer;">
+        </div>
+
+        <div id="optionsContainer" style="display:grid; gap:10px;"></div>
+
+        <div id="explanationBox" class="hidden px-parchment" style="margin-top:12px; padding:12px; font-size:0.92rem;"></div>
+
+        <div style="display:flex; justify-content:space-between; margin-top:14px; gap:10px;">
+          <button type="button" class="px-btn" id="prevBtn">← Trước</button>
+          <button type="button" class="px-btn px-btn-gold" id="submitBtn">Nộp Bài</button>
+          <button type="button" class="px-btn" id="nextBtn">Sau →</button>
+        </div>
+      </div>
+
+      <aside class="px-box" style="padding:14px; align-self:start;">
+        <div style="display:flex; justify-content:space-between; margin-bottom:8px; font-size:0.85rem; font-weight:700;">
+          <span>BẢNG CÂU HỎI</span>
+          <span id="answeredCount" style="color:var(--gold);">0/120</span>
         </div>
         <div id="navGrid" class="nav-grid"></div>
       </aside>
     </div>
   </section>
 
-  <!-- SOLO RESULTS SCREEN -->
-  <section id="resultScreen" class="hidden">
-    <div class="card">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; padding-bottom:16px; border-bottom:1px solid var(--border);">
+  <section id="resultScreen" class="home-wrap hidden">
+    <div class="px-box lobby-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:14px;">
         <div>
-          <div style="font-size:0.88rem; color:var(--text-muted); font-weight:600;">KẾT QUẢ TỰ ÔN TẬP</div>
-          <div id="scoreBig" style="font-size:2.4rem; font-weight:800; color:var(--primary);">0 / 0</div>
-          <div id="scoreMsg" style="font-size:0.94rem;"></div>
+          <div class="px-title" id="scoreBig" style="font-size:2.6rem; color:var(--gold);">0 / 0</div>
+          <div id="scoreMsg" style="font-weight:700; color:var(--parchment);"></div>
         </div>
-        <div style="display:flex; gap:12px; flex-wrap:wrap;">
-          <div class="p-card"><div><div class="p-sub">Tỷ lệ đúng</div><div id="statPct" class="p-score">0%</div></div></div>
-          <div class="p-card"><div><div class="p-sub">Thời gian</div><div id="statTime" class="p-score">00:00</div></div></div>
-          <div class="p-card"><div><div class="p-sub">Sai / bỏ</div><div id="statWrong" class="p-score" style="color:var(--danger);">0</div></div></div>
+        <div style="display:flex; gap:12px;">
+          <div class="px-wood" style="padding:8px 14px; text-align:center;"><div class="field-label">Đúng</div><div class="px-mono" id="statPct">0%</div></div>
+          <div class="px-wood" style="padding:8px 14px; text-align:center;"><div class="field-label">Thời gian</div><div class="px-mono" id="statTime">00:00</div></div>
+          <div class="px-wood" style="padding:8px 14px; text-align:center;"><div class="field-label">Sai</div><div class="px-mono" id="statWrong">0</div></div>
         </div>
       </div>
-      <div style="margin-top:16px;">
-        <div class="section-title">Thống kê theo từng Bài giảng</div>
-        <div id="lectureChart" class="chart-bars"></div>
-      </div>
-      <div style="margin-top:18px; display:flex; gap:10px; flex-wrap:wrap;">
-        <button id="retryWrongBtn" class="btn btn-warn" type="button">🔁 Ôn lại câu làm sai</button>
-        <button id="restartBtn" class="btn btn-primary" type="button">🔄 Làm bài mới</button>
-      </div>
-    </div>
-    <div class="card" style="margin-top:16px;">
-      <div class="section-title">
-        <span>Xem lại chi tiết</span>
+
+      <div id="lectureChart" style="margin-bottom:14px;"></div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
         <div class="pill-row" id="reviewFilterPills">
-          <button class="pill active" data-filter="all" type="button">Tất cả</button>
-          <button class="pill" data-filter="wrong" type="button">Câu sai</button>
-          <button class="pill" data-filter="flagged" type="button">Đã đánh dấu 🚩</button>
+          <button type="button" class="pill active" data-filter="all">Tất cả</button>
+          <button type="button" class="pill" data-filter="wrong">Chỉ câu sai</button>
+          <button type="button" class="pill" data-filter="flagged">Đánh dấu</button>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button type="button" class="px-btn px-btn-orange" id="retryWrongBtn">Làm lại câu sai</button>
+          <button type="button" class="px-btn px-btn-gold" id="restartBtn">Về Sảnh</button>
         </div>
       </div>
-      <div id="reviewList"></div>
+      <div id="reviewList" style="max-height:380px; overflow-y:auto;"></div>
     </div>
   </section>
 </div>
 
-<div id="imgModal" class="modal-backdrop hidden"><img id="imgModalContent" src="" alt="Phóng to"></div>
+<!-- ==================== NATIVE MODALS (<dialog closedby="any">) ==================== -->
+<dialog id="imgDialog" class="px-dialog" closedby="any">
+  <div class="dialog-head">
+    <span class="px-title" style="font-size:1.3rem;">🔍 BIỂU ĐỒ CHI TIẾT</span>
+    <button type="button" class="px-icon-btn" onclick="this.closest('dialog').close()">✕</button>
+  </div>
+  <div class="dialog-body" style="text-align:center; background:#FFF;">
+    <img id="imgModalContent" src="" alt="Phóng to" style="max-width:100%; max-height:70vh;">
+  </div>
+</dialog>
+
+<dialog id="detailDialog" class="px-dialog" closedby="any">
+  <div class="dialog-head">
+    <span class="px-title" style="font-size:1.3rem;">📖 GIẢI THÍCH ĐÁP ÁN</span>
+    <button type="button" class="px-icon-btn" onclick="this.closest('dialog').close()">✕</button>
+  </div>
+  <div class="dialog-body" id="detailDialogBody" style="font-size:0.98rem; line-height:1.55;"></div>
+</dialog>
+
+<dialog id="helpDialog" class="px-dialog" closedby="any">
+  <div class="dialog-head">
+    <span class="px-title" style="font-size:1.3rem;">🤠 LUẬT CHƠI SUNSET SHOWDOWN</span>
+    <button type="button" class="px-icon-btn" onclick="this.closest('dialog').close()">✕</button>
+  </div>
+  <div class="dialog-body" style="font-size:0.94rem;">
+    <ul style="margin:0; padding-left:18px; display:grid; gap:8px;">
+      <li><strong>Đồng thuận đúng:</strong> Cả nhóm chọn cùng 1 đáp án đúng → nhận <strong>+$100</strong> (+ thưởng tốc độ & chuỗi đúng).</li>
+      <li><strong>Conflict (Đụng độ đáp án):</strong> Hai phe chọn khác nhau → <strong>ĐỌ SÚNG CAO BỒI!</strong> Chờ chữ <strong>BẮN! (DRAW!)</strong> rồi bấm nhanh nhất (bấm sớm = Cướp cò thua ngay).</li>
+      <li><strong>Conflict 3 phe (1v1v1):</strong> 2 người chốt chậm hơn bắn Hiệp 1, <em>người thắng qua vòng</em> đấu Hiệp 2 với người chốt nhanh nhất.</li>
+      <li><strong>Thưởng / Phạt Sheriff:</strong> Thắng súng & chọn đúng: <strong>+$200</strong>. Thắng súng nhưng chọn sai: <strong>−$75</strong> (phe thua súng nhưng chọn đúng vẫn được <strong>+$100</strong>!).</li>
+      <li><strong>Phím tắt 3P Local:</strong> Người 1 (<code>Q W E R</code>), Người 2 (<code>U I O P</code>), Người 3 (<code>1 2 3 4</code>). Khi đọ súng: Trái <code>[A]</code>, Phải <code>[L]</code>.</li>
+    </ul>
+  </div>
+</dialog>
 
 <!-- PeerJS CDN with automatic fallback -->
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
@@ -787,64 +1557,217 @@ const QUESTIONS = [{"id": 1, "lecture": 1, "difficulty": "Cơ bản", "question"
 const LETTERS = ["A", "B", "C", "D"];
 const $ = (id) => document.getElementById(id);
 
-// ==================== AUDIO ENGINE ====================
+// ==================== 16-BIT PIXEL CANVAS BACKDROP (480x270) ====================
+(function initPixelWorld() {
+  const canvas = $("worldCanvas");
+  const ctx = canvas.getContext("2d");
+  const W = 480, H = 270;
+  let tick = 0;
+  let tumbleX = -30;
+
+  function rect(x, y, w, h, c) {
+    ctx.fillStyle = c;
+    ctx.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h));
+  }
+
+  function drawDitherBand(y0, h, c1, c2) {
+    rect(0, y0, W, h, c1);
+    ctx.fillStyle = c2;
+    for (let y = y0; y < y0 + h; y += 2) {
+      for (let x = (y % 4 === 0 ? 0 : 2); x < W; x += 4) {
+        ctx.fillRect(x, y, 2, 2);
+      }
+    }
+  }
+
+  function drawCactus(x, y, s) {
+    rect(x, y - 22 * s, 4 * s, 22 * s, "#185E54");
+    rect(x - 4 * s, y - 15 * s, 4 * s, 3 * s, "#185E54");
+    rect(x - 4 * s, y - 20 * s, 3 * s, 6 * s, "#185E54");
+    rect(x + 4 * s, y - 12 * s, 4 * s, 3 * s, "#185E54");
+    rect(x + 5 * s, y - 17 * s, 3 * s, 6 * s, "#185E54");
+  }
+
+  function drawSaloonLeft(lampOn) {
+    // Timber Saloon Building
+    rect(6, 102, 104, 96, "#3D1E14");
+    rect(2, 92, 112, 12, "#26120C");
+    rect(16, 78, 84, 14, "#4D261A"); // false front
+    rect(24, 82, 68, 8, "#FFD13B"); // sign board
+    rect(26, 84, 64, 4, "#140B08");
+    // Porch roof + posts
+    rect(0, 140, 118, 6, "#5C2E1E");
+    rect(10, 146, 4, 52, "#26120C");
+    rect(102, 146, 4, 52, "#26120C");
+    // Windows
+    const winC = lampOn ? "#FFD13B" : "#E09F1F";
+    rect(20, 112, 18, 18, "#140B08"); rect(23, 115, 12, 12, winC);
+    rect(72, 112, 18, 18, "#140B08"); rect(75, 115, 12, 12, winC);
+    // Swing doors
+    rect(46, 156, 22, 42, "#140B08");
+    rect(48, 162, 8, 26, "#7A422B");
+    rect(58, 162, 8, 26, "#7A422B");
+  }
+
+  function drawSheriffRight(lampOn) {
+    rect(370, 108, 104, 90, "#4B281B");
+    rect(366, 98, 112, 10, "#26120C");
+    rect(384, 84, 76, 14, "#3D1E14");
+    rect(392, 88, 60, 6, "#18A999");
+    // Porch
+    rect(362, 142, 118, 6, "#5C2E1E");
+    rect(372, 148, 4, 50, "#26120C");
+    rect(464, 148, 4, 50, "#26120C");
+    const winC = lampOn ? "#FFD13B" : "#FF6B2B";
+    rect(384, 114, 16, 16, "#140B08"); rect(387, 117, 10, 10, winC);
+    rect(440, 114, 16, 16, "#140B08"); rect(443, 117, 10, 10, winC);
+    rect(410, 156, 22, 42, "#140B08");
+    rect(413, 159, 16, 39, "#2B160F");
+  }
+
+  function renderFrame() {
+    tick++;
+    const lampOn = (Math.floor(tick / 6) % 2) === 0;
+
+    // 1. Dithered Sunset Sky
+    rect(0, 0, W, 38, "#2B0F1A");
+    drawDitherBand(38, 24, "#681D2B", "#2B0F1A");
+    rect(0, 62, W, 28, "#C23B2B");
+    drawDitherBand(90, 26, "#FF6B2B", "#C23B2B");
+    rect(0, 116, W, 36, "#FFA73B");
+
+    // 2. Setting Sun with scanlines
+    ctx.fillStyle = "#FFD13B";
+    ctx.beginPath();
+    ctx.arc(240, 148, 46, 0, Math.PI * 2);
+    ctx.fill();
+    rect(190, 134, 100, 3, "#FFA73B");
+    rect(190, 142, 100, 4, "#FF6B2B");
+
+    // 3. Monument Valley Mesas
+    rect(130, 132, 54, 42, "#7C2D23");
+    rect(142, 120, 30, 12, "#7C2D23");
+    rect(296, 126, 64, 48, "#68211C");
+    rect(310, 112, 34, 14, "#68211C");
+
+    // 4. Horizon Desert & Cacti
+    rect(0, 164, W, 34, "#B85627");
+    drawCactus(156, 174, 1);
+    drawCactus(322, 176, 1);
+
+    // 5. Dusty Road Floor
+    rect(0, 198, W, 72, "#7D3E20");
+    drawDitherBand(198, 14, "#9E532B", "#7D3E20");
+    rect(0, 232, W, 38, "#3D1E14");
+
+    // 6. Western Buildings
+    drawSaloonLeft(lampOn);
+    drawSheriffRight(lampOn);
+
+    // 7. Rolling Tumbleweed (12 FPS stepped)
+    tumbleX = (tumbleX + 3) % (W + 40);
+    const tx = tumbleX - 20;
+    const ty = 208 + ((tick % 4) < 2 ? 0 : -2);
+    rect(tx, ty, 10, 10, "#5C351E");
+    rect(tx + 2, ty + 2, 6, 6, "#8C5430");
+  }
+
+  renderFrame();
+  setInterval(renderFrame, 125); // 8 FPS retro stepped feel, ultra-low CPU
+})();
+
+function triggerDuelFlash() {
+  const root = $("appRoot");
+  root.classList.remove("flash-active");
+  void root.offsetWidth;
+  root.classList.add("flash-active");
+}
+
+// ==================== DIALOG HELPERS (closedby="any" + Safari Fallback) ====================
+function openDialog(dlg) {
+  if (!dlg.open) dlg.showModal();
+}
+
+document.querySelectorAll("dialog.px-dialog").forEach((dlg) => {
+  dlg.addEventListener("click", (e) => {
+    if (e.target === dlg) dlg.close();
+  });
+});
+
+function openModal(src) {
+  $("imgModalContent").src = src;
+  openDialog($("imgDialog"));
+}
+
+$("qFigureImg").addEventListener("click", () => openModal($("qFigureImg").src));
+$("arenaQFigure").addEventListener("click", () => openModal($("arenaQFigureImg").src));
+$("globalHelpBtn").addEventListener("click", () => openDialog($("helpDialog")));
+$("arenaHelpBtn").addEventListener("click", () => openDialog($("helpDialog")));
+
+// ==================== 8-BIT CHIPTUNE AUDIO ENGINE ====================
 let soundEnabled = true;
 let audioCtx = null;
-function playTone(freq, dur, type = "sine", vol = 0.14) {
+
+function playTone(freq, dur, type = "square", vol = 0.10) {
   if (!soundEnabled) return;
   try {
     if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
     const o = audioCtx.createOscillator();
     const g = audioCtx.createGain();
-    o.type = type; o.frequency.value = freq;
+    o.type = type;
+    o.frequency.value = freq;
     g.gain.setValueAtTime(vol, audioCtx.currentTime);
     g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
-    o.connect(g); g.connect(audioCtx.destination);
-    o.start(); o.stop(audioCtx.currentTime + dur);
+    o.connect(g);
+    g.connect(audioCtx.destination);
+    o.start();
+    o.stop(audioCtx.currentTime + dur);
   } catch (e) {}
 }
+
 function playGunshot() {
+  triggerDuelFlash();
   if (!soundEnabled) return;
   try {
     if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    const buf = audioCtx.createBuffer(1, audioCtx.sampleRate * 0.22, audioCtx.sampleRate);
+    const buf = audioCtx.createBuffer(1, audioCtx.sampleRate * 0.20, audioCtx.sampleRate);
     const data = buf.getChannelData(0);
-    for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (audioCtx.sampleRate * 0.045));
+    for (let i = 0; i < data.length; i++) {
+      data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (audioCtx.sampleRate * 0.04));
+    }
     const src = audioCtx.createBufferSource();
     src.buffer = buf;
-    const g = audioCtx.createGain(); g.gain.value = 0.28;
-    src.connect(g); g.connect(audioCtx.destination);
+    const g = audioCtx.createGain();
+    g.gain.value = 0.25;
+    src.connect(g);
+    g.connect(audioCtx.destination);
     src.start();
   } catch (e) {}
 }
-$("soundBtn").addEventListener("click", () => {
+
+function toggleSound() {
   soundEnabled = !soundEnabled;
-  $("soundBtn").textContent = soundEnabled ? "🔊 Âm thanh: Bật" : "🔇 Âm thanh: Tắt";
-});
-
-// ==================== THEME & NAVIGATION ====================
-function initTheme() {
-  const saved = localStorage.getItem("dv_quiz_theme") || "light";
-  document.documentElement.setAttribute("data-theme", saved);
-  $("themeBtn").textContent = saved === "dark" ? "☀️ Giao diện sáng" : "🌙 Giao diện tối";
+  const icon = soundEnabled ? "🔊" : "🔇";
+  $("globalSoundBtn").textContent = icon;
+  $("arenaSoundBtn").textContent = icon;
 }
-$("themeBtn").addEventListener("click", () => {
-  const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-  document.documentElement.setAttribute("data-theme", next);
-  localStorage.setItem("dv_quiz_theme", next);
-  $("themeBtn").textContent = next === "dark" ? "☀️ Giao diện sáng" : "🌙 Giao diện tối";
-});
+$("globalSoundBtn").addEventListener("click", toggleSound);
+$("arenaSoundBtn").addEventListener("click", toggleSound);
 
+// ==================== NAVIGATION & SCREEN SWITCH ====================
 function showScreen(name) {
+  const isArena = name === "arena";
+  $("globalHeader").classList.toggle("hidden", isArena);
   $("homeScreen").classList.toggle("hidden", name !== "home");
   $("arenaScreen").classList.toggle("hidden", name !== "arena");
   $("arenaEndScreen").classList.toggle("hidden", name !== "arenaEnd");
   $("quizScreen").classList.toggle("hidden", name !== "quiz");
   $("resultScreen").classList.toggle("hidden", name !== "result");
   $("homeBtn").classList.toggle("hidden", name === "home");
+  $("duelOverlay").classList.add("hidden");
 }
 
-$("homeBtn").addEventListener("click", () => {
+function exitToHome() {
   stopSoloTimer();
   stopArenaTimers();
   if (net.peer) { try { net.peer.destroy(); } catch (e) {} net.peer = null; }
@@ -852,7 +1775,9 @@ $("homeBtn").addEventListener("click", () => {
   $("onlineConnectPane").classList.remove("hidden");
   $("onlineLobbyPane").classList.add("hidden");
   showScreen("home");
-});
+}
+$("homeBtn").addEventListener("click", exitToHome);
+$("arenaExitBtn").addEventListener("click", exitToHome);
 
 document.querySelectorAll(".mode-tab").forEach((btn) => {
   btn.addEventListener("click", () => {
@@ -865,11 +1790,6 @@ document.querySelectorAll(".mode-tab").forEach((btn) => {
   });
 });
 
-function openModal(src) { $("imgModalContent").src = src; $("imgModal").classList.remove("hidden"); }
-$("imgModal").addEventListener("click", () => $("imgModal").classList.add("hidden"));
-$("qFigureImg").addEventListener("click", () => openModal($("qFigureImg").src));
-$("arenaQFigureImg").addEventListener("click", () => openModal($("arenaQFigureImg").src));
-
 function shuffleArray(arr) {
   const copy = [...arr];
   for (let i = copy.length - 1; i > 0; i--) {
@@ -879,41 +1799,61 @@ function shuffleArray(arr) {
   return copy;
 }
 
-function cowboySvg(color, flip = false) {
-  const tr = flip ? 'transform="scale(-1,1) translate(-90,0)"' : "";
-  return `<svg width="86" height="92" viewBox="0 0 90 96" xmlns="http://www.w3.org/2000/svg">
+// ==================== 32x36 PIXEL ART COWBOY SVG SPRITE ====================
+function cowboyPixelSvg(color, state = "idle", flip = false) {
+  const tr = flip ? 'transform="translate(32,0) scale(-1,1)"' : "";
+  const hatY = state === "hit" ? 0 : 3;
+  const hatRot = state === "hit" ? 'transform="rotate(-18 16 6)"' : "";
+  const gun = (state === "shoot" || state === "aim")
+    ? `<rect x="22" y="18" width="8" height="2" fill="#CBD5E1"/><rect x="21" y="19" width="3" height="3" fill="#7C3F1D"/>`
+    : `<rect x="21" y="21" width="4" height="2" fill="#CBD5E1"/>`;
+  const flash = state === "shoot"
+    ? `<rect x="30" y="17" width="2" height="4" fill="#FFD13B"/><rect x="29" y="16" width="2" height="6" fill="#FF6B2B"/>`
+    : "";
+
+  return `<svg width="92" height="104" viewBox="0 0 32 36" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">
     <g ${tr}>
-      <ellipse cx="45" cy="91" rx="22" ry="4" fill="rgba(0,0,0,0.35)"/>
-      <path d="M22 25 Q45 19 68 25 L64 28 Q45 24 26 28 Z" fill="${color}"/>
-      <path d="M31 23 L35 10 Q45 14 55 10 L59 23 Z" fill="${color}" stroke="#1e293b" stroke-width="1.5"/>
-      <circle cx="45" cy="37" r="11" fill="#fde68a" stroke="#1e293b" stroke-width="1.5"/>
-      <circle cx="49" cy="35" r="1.8" fill="#0f172a"/>
-      <rect x="33" y="48" width="24" height="24" rx="6" fill="#334155" stroke="#0f172a" stroke-width="1.5"/>
-      <path d="M34 50 L45 58 L56 50" fill="none" stroke="${color}" stroke-width="3.5"/>
-      <rect x="34" y="72" width="9" height="17" rx="3" fill="#1e293b"/>
-      <rect x="47" y="72" width="9" height="17" rx="3" fill="#1e293b"/>
-      <path d="M56 56 L74 53 L74 57 L58 60 Z" fill="#94a3b8" stroke="#0f172a" stroke-width="1.2"/>
-      <rect x="54" y="57" width="6" height="8" rx="1.5" fill="#78350f"/>
+      <rect x="7" y="33" width="18" height="2" fill="rgba(20,11,8,0.45)"/>
+      <!-- Hat -->
+      <g ${hatRot}>
+        <rect x="10" y="${hatY}" width="12" height="5" fill="${color}" stroke="#140B08" stroke-width="1"/>
+        <rect x="6" y="${hatY + 4}" width="20" height="2" fill="${color}" stroke="#140B08" stroke-width="1"/>
+        <rect x="10" y="${hatY + 3}" width="12" height="1" fill="#140B08"/>
+      </g>
+      <!-- Head & Bandana -->
+      <rect x="11" y="9" width="10" height="8" fill="#FDE68A" stroke="#140B08" stroke-width="1"/>
+      <rect x="17" y="11" width="2" height="2" fill="#140B08"/>
+      <rect x="11" y="15" width="10" height="3" fill="${color}"/>
+      <!-- Poncho / Vest -->
+      <rect x="9" y="18" width="14" height="9" fill="#3D1E14" stroke="#140B08" stroke-width="1"/>
+      <rect x="13" y="18" width="6" height="6" fill="${color}"/>
+      <rect x="14" y="25" width="4" height="2" fill="#FFD13B"/>
+      <!-- Boots & Legs -->
+      <rect x="10" y="27" width="4" height="6" fill="#1E293B" stroke="#140B08" stroke-width="1"/>
+      <rect x="18" y="27" width="4" height="6" fill="#1E293B" stroke="#140B08" stroke-width="1"/>
+      ${gun}
+      ${flash}
     </g>
   </svg>`;
 }
 
-// ==================== ARENA CORE (SHARED ONLINE P2P & LOCAL HOTSEAT) ====================
+// ==================== ARENA CORE (ONLINE P2P & LOCAL HOTSEAT) ====================
 const arena = {
-  kind: "local", // "online" | "local"
-  players: [],   // [{ id, name, color, score, isBot, fastestMs, sheriffWins, fouls }]
+  kind: "local",
+  players: [],
   deck: [],
   roundIdx: 0,
   timePerQ: 20,
   phase: "idle", // question | duel | reveal | end
-  locks: {},     // playerId -> { optIdx, lockedAt }
+  locks: {},
   roundTimer: null,
   roundRemain: 0,
-  duel: null,    // { roundNum, leftId, rightId, leftOpt, rightOpt, waitMs, drawShownAt, shots: {}, isDecider, nextChallengerId }
+  duel: null,
   duelTimer: null,
   duelWaitHandle: null,
   botTimers: [],
-  history: []
+  history: [],
+  lastRoundDeltas: {} // pid -> number (for head smoke puffs)
 };
 
 function stopArenaTimers() {
@@ -937,46 +1877,92 @@ function buildArenaDeck(typeFilter, count) {
   });
 }
 
-function getCowboyRank(score) {
-  if (score >= 1200) return "★ Huyền Thoại Viễn Tây";
-  if (score >= 700) return "★ Cảnh Sát Trưởng";
-  if (score >= 300) return "★ Xạ Thủ Thảo Nguyên";
-  return "★ Tân Binh Cao Bồi";
-}
-
-function renderArenaPlayersBar(targetEl, myId = null) {
-  targetEl.innerHTML = "";
-  arena.players.forEach((p) => {
-    const card = document.createElement("div");
-    card.className = "p-card";
-    if (myId && p.id === myId) card.classList.add("is-me");
-    const locked = arena.locks[p.id];
-    if (locked !== undefined) card.classList.add("is-locked");
-    const streakHtml = (p.streak && p.streak >= 2) ? `<span class="p-streak">🔥 x${p.streak}</span>` : "";
-    card.innerHTML = `
-      <div style="display:flex; align-items:center; gap:9px;">
-        <span class="p-dot" style="background:${p.color};"></span>
-        <div>
-          <div class="p-name">${p.name}${myId && p.id === myId ? " (Bạn)" : ""}${p.isBot ? " 🤖" : ""}${streakHtml}</div>
-          <div class="p-rank">${getCowboyRank(p.score)}</div>
-          <div class="p-sub">${locked !== undefined ? "✅ Đã lên nòng" : (arena.phase === "question" ? "⏳ Đang ngắm bắn..." : `Thắng súng: ${p.sheriffWins}`)}</div>
-        </div>
-      </div>
-      <div class="p-score">$${p.score}</div>
-    `;
-    targetEl.appendChild(card);
+function updateRevolverCylinder() {
+  const chambers = document.querySelectorAll("#revolverSvg .rev-chamber");
+  const pos = arena.roundIdx % 6;
+  chambers.forEach((c, idx) => {
+    c.setAttribute("fill", idx < pos ? "#5C2E1E" : (idx === pos ? "#FF6B2B" : "#FFD13B"));
   });
 }
 
-// ==================== CONFLICT & DUEL RESOLUTION LOGIC ====================
+function updateFuseBar() {
+  const pct = Math.max(0, Math.round((arena.roundRemain / Math.max(1, arena.timePerQ)) * 100));
+  const fill = $("arenaFuseFill");
+  fill.style.width = `${pct}%`;
+  fill.classList.toggle("urgent", arena.roundRemain <= 5);
+  $("arenaTimerBadge").textContent = `${arena.roundRemain}s`;
+}
+
+function renderArenaStageCowboys(deltas = {}) {
+  const lineup = $("arenaStageLineup");
+  lineup.innerHTML = "";
+  const myId = arena.kind === "online" ? net.myId : null;
+
+  arena.players.forEach((p, idx) => {
+    const locked = arena.locks[p.id] !== undefined;
+    const delta = deltas[p.id];
+    const actor = document.createElement("div");
+    actor.className = "cowboy-actor";
+
+    // Puff above head
+    let puffHtml = "";
+    if (arena.phase === "reveal" && delta !== undefined) {
+      const cls = delta > 0 ? "pos" : (delta < 0 ? "neg" : "zero");
+      const txt = delta > 0 ? `+$${delta}` : (delta < 0 ? `-$${Math.abs(delta)}` : "$0");
+      puffHtml = `<div class="score-puff ${cls}">${txt}</div>`;
+    } else if (arena.phase === "question") {
+      puffHtml = locked
+        ? `<div class="status-puff locked">LOCKED</div>`
+        : `<div class="status-puff waiting">...</div>`;
+    }
+
+    const state = locked ? "aim" : "idle";
+    const flip = idx === arena.players.length - 1 && arena.players.length > 1;
+    const isMe = myId && p.id === myId;
+    const streakTxt = (p.streak && p.streak >= 2) ? ` 🔥x${p.streak}` : "";
+
+    actor.innerHTML = `
+      <div class="head-puff-slot">${puffHtml}</div>
+      <div class="cowboy-sprite-box anim-idle">${cowboyPixelSvg(p.color, state, flip)}</div>
+      <div class="cowboy-plate ${isMe ? "is-me" : ""}">
+        <span class="cowboy-plate-name">${p.name}${isMe ? " ★" : ""}${streakTxt}</span>
+        <span class="cowboy-plate-score">$${p.score}</span>
+      </div>
+    `;
+    lineup.appendChild(actor);
+  });
+}
+
+function renderLobbyPlayers() {
+  const bar = $("lobbyPlayersBar");
+  bar.innerHTML = "";
+  for (let i = 0; i < 3; i++) {
+    const p = arena.players[i];
+    const slot = document.createElement("div");
+    slot.className = "roster-slot";
+    if (p) {
+      slot.innerHTML = `
+        <span style="width:14px; height:14px; background:${p.color}; border:2px solid #140B08; display:inline-block;"></span>
+        <div>
+          <div style="font-weight:700; font-size:0.9rem;">${p.name}${p.id === net.myId ? " (Bạn)" : ""}${p.isBot ? " 🤖" : ""}</div>
+          <div style="font-size:0.76rem; color:var(--gold);">Sẵn sàng</div>
+        </div>
+      `;
+    } else {
+      slot.innerHTML = `<div style="font-size:0.84rem; color:var(--muted-arcade);">⏳ Trống (${i + 1}/3)</div>`;
+    }
+    bar.appendChild(slot);
+  }
+}
+
+// ==================== CONFLICT & DUEL RESOLUTION ====================
 function evaluateRoundAnswers() {
   stopArenaTimers();
   const q = arena.deck[arena.roundIdx];
-  const answeredEntries = Object.entries(arena.locks).map(([pid, info]) => ({
-    pid, optIdx: info.optIdx, lockedAt: info.lockedAt
-  })).sort((a, b) => a.lockedAt - b.lockedAt);
+  const answeredEntries = Object.entries(arena.locks)
+    .map(([pid, info]) => ({ pid, optIdx: info.optIdx, lockedAt: info.lockedAt }))
+    .sort((a, b) => a.lockedAt - b.lockedAt);
 
-  // Check unique options among answered players
   const groups = {};
   answeredEntries.forEach((e) => {
     if (!groups[e.optIdx]) groups[e.optIdx] = [];
@@ -985,8 +1971,8 @@ function evaluateRoundAnswers() {
   const distinctOpts = Object.keys(groups).map(Number);
 
   if (distinctOpts.length <= 1) {
-    // Consensus (everyone who answered picked the same option, or nobody answered)
-    const bonuses = [];
+    const deltas = {};
+    arena.players.forEach((p) => { deltas[p.id] = 0; });
     answeredEntries.forEach((e, rank) => {
       const p = arena.players.find((x) => x.id === e.pid);
       if (!p) return;
@@ -994,23 +1980,23 @@ function evaluateRoundAnswers() {
         const speedBonus = Math.max(0, 20 - rank * 8);
         p.streak = (p.streak || 0) + 1;
         const streakBonus = p.streak >= 2 ? 25 : 0;
-        p.score += 100 + speedBonus + streakBonus;
-        bonuses.push(`${p.name} +$${100 + speedBonus + streakBonus}${streakBonus ? " 🔥" : ""}`);
+        const gain = 100 + speedBonus + streakBonus;
+        p.score += gain;
+        deltas[p.id] = gain;
       } else {
         p.streak = 0;
       }
     });
     const consensusTxt = distinctOpts.length === 1
       ? (distinctOpts[0] === q.answer
-        ? `🤝 <strong>ĐỒNG THUẬN CHÍNH XÁC (${LETTERS[distinctOpts[0]]})!</strong> ${bonuses.join(" • ")}`
-        : `💥 <strong>ĐỒNG THUẬN SAI (${LETTERS[distinctOpts[0]]})!</strong> Cả đội nhận 0đ.`)
-      : `⏰ <strong>Hết giờ!</strong> Không ai chốt đáp án (0đ).`;
-    revealArenaRound(consensusTxt);
+        ? `✓ ĐỒNG THUẬN ĐÚNG (${LETTERS[distinctOpts[0]]})`
+        : `✕ ĐỒNG THUẬN SAI (${LETTERS[distinctOpts[0]]})`)
+      : `⏰ HẾT GIỜ (0đ)`;
+    revealArenaRound(consensusTxt, deltas);
     return;
   }
 
   if (distinctOpts.length === 2) {
-    // 2 factions: fastest of each faction duels 1v1
     const reps = distinctOpts.map((opt) => groups[opt][0]).sort((a, b) => a.lockedAt - b.lockedAt);
     startDuel({
       roundNum: 1,
@@ -1023,7 +2009,6 @@ function evaluateRoundAnswers() {
       nextChallengerOpt: null
     });
   } else {
-    // 3 factions (1v1v1): 2 slower lockers duel in Round 1 -> winner ("người qua") duels fastest locker in Round 2!
     const fastest = answeredEntries[0];
     const slow1 = answeredEntries[1];
     const slow2 = answeredEntries[2];
@@ -1042,9 +2027,8 @@ function evaluateRoundAnswers() {
 
 function startDuel(duelCfg) {
   arena.phase = "duel";
-  const waitMs = 2200 + Math.floor(Math.random() * 2400);
+  const waitMs = 2000 + Math.floor(Math.random() * 2300);
   arena.duel = { ...duelCfg, waitMs, drawShownAt: 0, shots: {}, resolved: false };
-
   if (arena.kind === "online" && net.isHost) {
     broadcastAll({ type: "DUEL_START", duel: arena.duel, players: arena.players });
   }
@@ -1052,27 +2036,27 @@ function startDuel(duelCfg) {
 }
 
 function renderDuelUI(d) {
-  $("arenaQuestionPane").classList.add("hidden");
-  $("arenaRevealPane").classList.add("hidden");
-  $("arenaDuelPane").classList.remove("hidden");
-
+  $("duelOverlay").classList.remove("hidden");
   const pL = arena.players.find((p) => p.id === d.leftId);
   const pR = arena.players.find((p) => p.id === d.rightId);
-  $("duelLeftSvg").innerHTML = cowboySvg(pL.color, false);
-  $("duelRightSvg").innerHTML = cowboySvg(pR.color, true);
+
+  $("duelLeftSvg").className = "cowboy-sprite-box anim-idle";
+  $("duelRightSvg").className = "cowboy-sprite-box anim-idle";
+  $("duelLeftSvg").innerHTML = cowboyPixelSvg(pL.color, "aim", false);
+  $("duelRightSvg").innerHTML = cowboyPixelSvg(pR.color, "aim", true);
+  $("duelLeftPuff").innerHTML = "";
+  $("duelRightPuff").innerHTML = "";
   $("duelLeftName").textContent = pL.name;
   $("duelRightName").textContent = pR.name;
-  $("duelLeftChoice").textContent = `Chốt: ${LETTERS[d.leftOpt]}`;
-  $("duelRightChoice").textContent = `Chốt: ${LETTERS[d.rightOpt]}`;
-  $("duelLeftSlot").className = "cowboy-slot";
-  $("duelRightSlot").className = "cowboy-slot";
+  $("duelLeftChoice").textContent = LETTERS[d.leftOpt];
+  $("duelRightChoice").textContent = LETTERS[d.rightOpt];
 
-  const title = d.totalDuels === 2
-    ? (d.roundNum === 1 ? "🤠 CONFLICT 3 PHE — HIỆP 1 (NGƯỜI THẮNG QUA VÒNG)" : "🤠 HIỆP CHUNG KẾT — TRANH QUYỀN SHERIFF!")
-    : "🤠 ĐỤNG ĐỘ ĐÁP ÁN! ĐỌ SÚNG CAO BỒI 1v1";
-  $("duelHeadline").textContent = title;
-  $("duelSubline").textContent = "Chờ hiệu lệnh BẮN (DRAW!) — Bấm sớm bị xử CƯỚP CÒ thua ngay!";
-  $("duelCenterMsg").textContent = "Giữ tay sẵn sàng...";
+  $("duelHeadline").textContent = d.totalDuels === 2
+    ? (d.roundNum === 1 ? "⚔️ CONFLICT 3 PHE — HIỆP 1" : "⚔️ CHUNG KẾT SHERIFF!")
+    : "⚔️ ĐỌ SÚNG CAO BỒI 1v1";
+  $("duelSubline").textContent = "Chờ chữ BẮN! (DRAW!) — Bấm sớm bị xử CƯỚP CÒ!";
+  $("duelCenterStamp").textContent = "CHỜ...";
+  $("duelCenterSub").textContent = "";
 
   if (arena.kind === "online") {
     $("localDuelBtns").classList.add("hidden");
@@ -1082,7 +2066,7 @@ function renderDuelUI(d) {
     btn.className = "draw-btn waiting";
     btn.disabled = false;
     btn.textContent = "⏳ KHOAN RÚT SÚNG...";
-    if (!amDuelist) $("duelCenterMsg").textContent = "👀 Bạn đang xem trực tiếp màn đọ súng!";
+    if (!amDuelist) $("duelCenterSub").textContent = "👀 Bạn đang xem đọ súng!";
   } else {
     $("duelShootBtn").classList.add("hidden");
     $("localDuelBtns").classList.remove("hidden");
@@ -1090,28 +2074,28 @@ function renderDuelUI(d) {
     $("localShootRightBtn").className = "draw-btn waiting";
     $("localShootLeftBtn").disabled = false;
     $("localShootRightBtn").disabled = false;
-    $("localShootLeftBtn").textContent = `${pL.name}: Phím [A]`;
-    $("localShootRightBtn").textContent = `${pR.name}: Phím [L]`;
+    $("localShootLeftBtn").textContent = `[A] ${pL.name}`;
+    $("localShootRightBtn").textContent = `[L] ${pR.name}`;
   }
 
   if (arena.duelWaitHandle) clearTimeout(arena.duelWaitHandle);
-  playTone(220, 0.2, "triangle", 0.1);
+  playTone(220, 0.16, "triangle", 0.10);
   arena.duelWaitHandle = setTimeout(() => {
     if (!arena.duel || arena.duel.resolved) return;
     arena.duel.drawShownAt = performance.now();
-    playTone(880, 0.18, "square", 0.18);
-    $("duelCenterMsg").textContent = "💥 BẮN NGAY! (DRAW!)";
+    playTone(880, 0.15, "square", 0.15);
+    $("duelCenterStamp").textContent = "BẮN!";
+    $("duelCenterSub").textContent = "DRAW!";
     if (arena.kind === "online") {
       const btn = $("duelShootBtn");
       btn.className = "draw-btn ready";
-      btn.textContent = "💥 BẮN! (DRAW!)";
+      btn.textContent = "💥 BẮN! (SPACE)";
     } else {
       $("localShootLeftBtn").className = "draw-btn ready";
       $("localShootRightBtn").className = "draw-btn ready";
     }
   }, d.waitMs);
 
-  // Host bot AI & timeout safety
   if (arena.kind === "local" || net.isHost) {
     [d.leftId, d.rightId].forEach((pid) => {
       const p = arena.players.find((x) => x.id === pid);
@@ -1138,8 +2122,7 @@ function submitMyOnlineShot() {
   const reactionMs = foul ? 0 : Math.max(40, Math.round(performance.now() - d.drawShownAt));
   $("duelShootBtn").disabled = true;
   $("duelShootBtn").textContent = foul ? "💥 CƯỚP CÒ!" : `⚡ ${reactionMs} ms`;
-  if (foul) playTone(140, 0.25, "sawtooth", 0.15); else playGunshot();
-
+  if (foul) playTone(140, 0.25, "sawtooth", 0.14); else playGunshot();
   if (net.isHost) recordDuelShot(net.myId, { reactionMs, foul });
   else net.hostConn.send({ type: "DUEL_SHOT", pid: net.myId, reactionMs, foul });
 }
@@ -1155,7 +2138,7 @@ function submitLocalDuelShot(side) {
   const btn = side === "left" ? $("localShootLeftBtn") : $("localShootRightBtn");
   btn.disabled = true;
   btn.textContent = foul ? "💥 CƯỚP CÒ!" : `⚡ ${reactionMs} ms`;
-  if (foul) playTone(140, 0.25, "sawtooth", 0.15); else playGunshot();
+  if (foul) playTone(140, 0.25, "sawtooth", 0.14); else playGunshot();
   recordDuelShot(pid, { reactionMs, foul });
 }
 $("localShootLeftBtn").addEventListener("click", () => submitLocalDuelShot("left"));
@@ -1181,13 +2164,13 @@ function resolveActiveDuel() {
   let winnerId, loserId, reason;
 
   if (sL && sL.foul && (!sR || !sR.foul)) {
-    winnerId = d.rightId; loserId = d.leftId; reason = "Đối thủ CƯỚP CÒ trước hiệu lệnh!";
+    winnerId = d.rightId; loserId = d.leftId; reason = "CƯỚP CÒ!";
   } else if (sR && sR.foul && (!sL || !sL.foul)) {
-    winnerId = d.leftId; loserId = d.rightId; reason = "Đối thủ CƯỚP CÒ trước hiệu lệnh!";
+    winnerId = d.leftId; loserId = d.rightId; reason = "CƯỚP CÒ!";
   } else if (sL && !sR) {
-    winnerId = d.leftId; loserId = d.rightId; reason = `${sL.reactionMs} ms (đối thủ chậm tay)`;
+    winnerId = d.leftId; loserId = d.rightId; reason = `${sL.reactionMs} ms`;
   } else if (sR && !sL) {
-    winnerId = d.rightId; loserId = d.leftId; reason = `${sR.reactionMs} ms (đối thủ chậm tay)`;
+    winnerId = d.rightId; loserId = d.leftId; reason = `${sR.reactionMs} ms`;
   } else if (sL && sR) {
     if (sL.reactionMs <= sR.reactionMs) {
       winnerId = d.leftId; loserId = d.rightId; reason = `${sL.reactionMs} ms vs ${sR.reactionMs} ms`;
@@ -1195,7 +2178,7 @@ function resolveActiveDuel() {
       winnerId = d.rightId; loserId = d.leftId; reason = `${sR.reactionMs} ms vs ${sL.reactionMs} ms`;
     }
   } else {
-    winnerId = d.leftId; loserId = d.rightId; reason = "Cả hai không bắn — xử hòa ưu tiên";
+    winnerId = d.leftId; loserId = d.rightId; reason = "Hòa ưu tiên";
   }
 
   const winPlayer = arena.players.find((p) => p.id === winnerId);
@@ -1213,7 +2196,6 @@ function resolveActiveDuel() {
   if (arena.kind === "local" || net.isHost) {
     setTimeout(() => {
       if (d.totalDuels === 2 && d.roundNum === 1) {
-        // Advance winner ("người qua") to Round 2 against fastest locker
         startDuel({
           roundNum: 2,
           totalDuels: 2,
@@ -1225,15 +2207,20 @@ function resolveActiveDuel() {
           nextChallengerOpt: null
         });
       } else {
-        // Final Sheriff determined! Apply +200 / -75 / +100 rules
         winPlayer.sheriffWins++;
         const q = arena.deck[arena.roundIdx];
-        const logs = [];
+        const deltas = {};
+        arena.players.forEach((p) => { deltas[p.id] = 0; });
+        let shortSummary = "";
+
         if (winOpt === q.answer) {
           winPlayer.streak = (winPlayer.streak || 0) + 1;
           const streakBonus = winPlayer.streak >= 2 ? 25 : 0;
-          winPlayer.score += 200 + streakBonus;
-          logs.push(`🏆 Sheriff <strong>${winPlayer.name}</strong> thắng súng & chốt ĐÚNG (${LETTERS[winOpt]}): <strong>+$${200 + streakBonus}</strong>${streakBonus ? " 🔥" : ""}`);
+          const gain = 200 + streakBonus;
+          winPlayer.score += gain;
+          deltas[winPlayer.id] = gain;
+          shortSummary = `🏆 Sheriff ${winPlayer.name} (+$${gain})`;
+
           Object.entries(arena.locks).forEach(([pid, info]) => {
             if (pid !== winnerId) {
               const other = arena.players.find((x) => x.id === pid);
@@ -1241,7 +2228,7 @@ function resolveActiveDuel() {
               if (info.optIdx === q.answer) {
                 other.streak = (other.streak || 0) + 1;
                 other.score += 100;
-                logs.push(`${other.name} cùng phe đúng: +$100`);
+                deltas[other.id] = 100;
               } else {
                 other.streak = 0;
               }
@@ -1250,7 +2237,9 @@ function resolveActiveDuel() {
         } else {
           winPlayer.streak = 0;
           winPlayer.score -= 75;
-          logs.push(`💀 Sheriff <strong>${winPlayer.name}</strong> thắng súng nhưng chốt SAI (${LETTERS[winOpt]}): <strong>−$75</strong>!`);
+          deltas[winPlayer.id] = -75;
+          shortSummary = `💀 Sheriff ${winPlayer.name} chốt sai (−$75)`;
+
           Object.entries(arena.locks).forEach(([pid, info]) => {
             if (pid !== winnerId) {
               const other = arena.players.find((x) => x.id === pid);
@@ -1258,65 +2247,75 @@ function resolveActiveDuel() {
               if (info.optIdx === q.answer) {
                 other.streak = (other.streak || 0) + 1;
                 other.score += 100;
-                logs.push(`🎖️ ${other.name} tuy thua súng nhưng chọn ĐÚNG: <strong>+$100</strong>`);
+                deltas[other.id] = 100;
               } else {
                 other.streak = 0;
               }
             }
           });
         }
-        revealArenaRound(logs.join(" &bull; "));
+        revealArenaRound(shortSummary, deltas);
       }
-    }, 1800);
+    }, 1700);
   }
 }
 
 function showDuelResultUI(winnerId, loserId, reason) {
   playGunshot();
-  const isLeftWin = arena.duel && arena.duel.leftId === winnerId;
-  $("duelLeftSlot").classList.add(isLeftWin ? "winner" : "loser");
-  $("duelRightSlot").classList.add(isLeftWin ? "loser" : "winner");
+  const d = arena.duel;
+  const pL = arena.players.find((p) => p.id === d.leftId);
+  const pR = arena.players.find((p) => p.id === d.rightId);
+  const isLeftWin = d && d.leftId === winnerId;
+
+  $("duelLeftSvg").className = `cowboy-sprite-box ${isLeftWin ? "" : "anim-hit"}`;
+  $("duelRightSvg").className = `cowboy-sprite-box ${isLeftWin ? "anim-hit" : ""}`;
+  $("duelLeftSvg").innerHTML = cowboyPixelSvg(pL.color, isLeftWin ? "shoot" : "hit", false);
+  $("duelRightSvg").innerHTML = cowboyPixelSvg(pR.color, isLeftWin ? "hit" : "shoot", true);
+
+  $("duelLeftPuff").innerHTML = isLeftWin
+    ? `<div class="score-puff pos">THẮNG!</div>`
+    : `<div class="score-puff neg">TRÚNG ĐẠN</div>`;
+  $("duelRightPuff").innerHTML = isLeftWin
+    ? `<div class="score-puff neg">TRÚNG ĐẠN</div>`
+    : `<div class="score-puff pos">THẮNG!</div>`;
+
   const wName = arena.players.find((p) => p.id === winnerId)?.name || "";
-  $("duelCenterMsg").innerHTML = `💥 <strong>${wName}</strong> BẮN HẠ ĐỐI THỦ!<br><span style="font-size:0.85rem;">(${reason})</span>`;
+  $("duelCenterStamp").textContent = "BANG!";
+  $("duelCenterSub").textContent = `${wName} • ${reason}`;
 }
 
-function revealArenaRound(summaryHtml) {
+function revealArenaRound(summaryLine, deltas = {}) {
   arena.phase = "reveal";
   const q = arena.deck[arena.roundIdx];
-  arena.history.push({ q, locks: { ...arena.locks }, summaryHtml });
-
+  arena.history.push({ q, locks: { ...arena.locks }, summaryLine });
   if (arena.kind === "online" && net.isHost) {
-    broadcastAll({ type: "ROUND_REVEAL", summaryHtml, players: arena.players, answer: q.answer, explanation: q.explanation });
+    broadcastAll({ type: "ROUND_REVEAL", summaryLine, deltas, players: arena.players, answer: q.answer, explanation: q.explanation });
   }
-  renderRevealUI(summaryHtml, q.answer, q.explanation);
+  renderRevealUI(summaryLine, deltas, q.answer, q.explanation);
 }
 
-function renderRevealUI(summaryHtml, answerIdx, explanation) {
-  $("arenaDuelPane").classList.add("hidden");
-  $("arenaQuestionPane").classList.remove("hidden");
-  $("arenaRevealPane").classList.remove("hidden");
-  renderArenaPlayersBar($("arenaPlayersBar"), arena.kind === "online" ? net.myId : null);
+function renderRevealUI(summaryLine, deltas, answerIdx, explanation) {
+  $("duelOverlay").classList.add("hidden");
+  $("arenaRevealBar").classList.remove("hidden");
+  renderArenaStageCowboys(deltas);
 
-  if (arena.kind === "online") {
-    $("arenaOnlineOpts").querySelectorAll(".opt-btn").forEach((b, idx) => {
-      b.disabled = true;
-      if (idx === answerIdx) b.classList.add("correct");
-    });
-  } else {
-    $("arenaStaticOpts").querySelectorAll(".opt-btn").forEach((b, idx) => {
-      if (idx === answerIdx) b.classList.add("correct");
-    });
-  }
+  $("arenaOptsGrid").querySelectorAll(".opt-btn").forEach((b, idx) => {
+    b.disabled = true;
+    if (idx === answerIdx) b.classList.add("correct");
+  });
 
-  $("arenaRevealSummary").className = "explanation-box is-correct";
-  $("arenaRevealSummary").innerHTML = summaryHtml;
-  $("arenaRevealExp").innerHTML = `<strong>Đáp án đúng: ${LETTERS[answerIdx]}</strong><br>${explanation}`;
+  $("arenaRevealSummary").textContent = `✓ ĐÁP ÁN ${LETTERS[answerIdx]} — ${summaryLine}`;
+  $("detailDialogBody").innerHTML = `
+    <div style="font-weight:700; color:var(--arcade-wood); margin-bottom:8px;">Đáp án đúng: ${LETTERS[answerIdx]}. ${arena.deck[arena.roundIdx]?.options?.[answerIdx] || ""}</div>
+    <div>${explanation}</div>
+  `;
 
   const canNext = arena.kind === "local" || net.isHost;
   $("arenaNextBtn").classList.toggle("hidden", !canNext);
-  $("arenaNextBtn").textContent = arena.roundIdx < arena.deck.length - 1 ? "Câu tiếp theo →" : "🏆 Xem Bục Vinh Danh";
+  $("arenaNextBtn").textContent = arena.roundIdx < arena.deck.length - 1 ? "Câu tiếp →" : "🏆 Bục Vinh Danh";
 }
 
+$("arenaDetailBtn").addEventListener("click", () => openDialog($("detailDialog")));
 $("arenaNextBtn").addEventListener("click", () => {
   if (arena.roundIdx < arena.deck.length - 1) {
     arena.roundIdx++;
@@ -1345,10 +2344,9 @@ function startArenaRound() {
   }
   renderArenaQuestionUI(q, arena.roundIdx, arena.deck.length, arena.timePerQ);
 
-  // Start Host / Local countdown & Bot answers
   arena.roundTimer = setInterval(() => {
     arena.roundRemain--;
-    $("arenaTimerBadge").textContent = `⏱ ${arena.roundRemain}s`;
+    updateFuseBar();
     if (arena.roundRemain <= 0) evaluateRoundAnswers();
   }, 1000);
 
@@ -1367,18 +2365,14 @@ function startArenaRound() {
 }
 
 function renderArenaQuestionUI(q, idx, total, timeSec) {
-  $("arenaDuelPane").classList.add("hidden");
-  $("arenaRevealPane").classList.add("hidden");
-  $("arenaQuestionPane").classList.remove("hidden");
-  renderArenaPlayersBar($("arenaPlayersBar"), arena.kind === "online" ? net.myId : null);
+  $("duelOverlay").classList.add("hidden");
+  $("arenaRevealBar").classList.add("hidden");
 
-  const lecObj = LECTURES.find((l) => l.id === q.lecture);
-  $("arenaLecBadge").textContent = lecObj ? lecObj.title : `Bài ${q.lecture}`;
-  $("arenaRoundBadge").textContent = `Câu ${idx + 1}/${total} • ${q.difficulty}`;
-  $("arenaImgBadge").classList.toggle("hidden", !q.imageKey);
-  $("arenaProgress").style.width = `${Math.round(((idx + 1) / total) * 100)}%`;
-  $("arenaTimerBadge").textContent = `⏱ ${timeSec}s`;
-  $("arenaQText").innerHTML = `${idx + 1}. ${q.question}`;
+  updateRevolverCylinder();
+  $("arenaRoundBadge").textContent = `${idx + 1}/${total}`;
+  $("arenaLecBadge").textContent = `B${q.lecture}`;
+  arena.roundRemain = timeSec;
+  updateFuseBar();
 
   if (q.imageKey && QUIZ_IMAGES[q.imageKey]) {
     $("arenaQFigureImg").src = QUIZ_IMAGES[q.imageKey];
@@ -1388,69 +2382,72 @@ function renderArenaQuestionUI(q, idx, total, timeSec) {
     $("arenaQFigureImg").src = "";
   }
 
+  renderArenaStageCowboys();
+  $("arenaQText").innerHTML = `${idx + 1}. ${q.question}`;
+
+  const grid = $("arenaOptsGrid");
+  grid.innerHTML = "";
   if (arena.kind === "online") {
-    $("arenaLocalControls").classList.add("hidden");
-    const opts = $("arenaOnlineOpts");
-    opts.classList.remove("hidden");
-    opts.innerHTML = "";
+    $("arenaLocalStrip").classList.add("hidden");
     q.options.forEach((optHtml, oIdx) => {
       const btn = document.createElement("button");
-      btn.type = "button"; btn.className = "opt-btn";
+      btn.type = "button";
+      btn.className = "opt-btn";
       btn.innerHTML = `<span class="opt-key">${LETTERS[oIdx]}</span><span>${optHtml}</span>`;
       btn.addEventListener("click", () => {
         if (arena.phase !== "question" || arena.locks[net.myId] !== undefined) return;
-        opts.querySelectorAll(".opt-btn").forEach((b) => { b.disabled = true; });
+        grid.querySelectorAll(".opt-btn").forEach((b) => { b.disabled = true; });
         btn.classList.add("selected");
-        playTone(520, 0.08, "sine", 0.1);
+        playTone(520, 0.08, "square", 0.09);
         if (net.isHost) lockArenaAnswer(net.myId, oIdx);
         else net.hostConn.send({ type: "LOCK_ANSWER", pid: net.myId, optIdx: oIdx });
       });
-      opts.appendChild(btn);
+      grid.appendChild(btn);
     });
   } else {
-    $("arenaOnlineOpts").classList.add("hidden");
-    $("arenaLocalControls").classList.remove("hidden");
-    const st = $("arenaStaticOpts");
-    st.innerHTML = "";
+    $("arenaLocalStrip").classList.remove("hidden");
     q.options.forEach((optHtml, oIdx) => {
       const div = document.createElement("div");
-      div.className = "opt-btn"; div.style.cursor = "default";
+      div.className = "opt-btn";
+      div.style.cursor = "default";
       div.innerHTML = `<span class="opt-key">${LETTERS[oIdx]}</span><span>${optHtml}</span>`;
-      st.appendChild(div);
+      grid.appendChild(div);
     });
-    renderHotseatPanels();
+    renderHotseatStrip();
   }
 }
 
-function renderHotseatPanels() {
-  const grid = $("hotseatGrid");
-  grid.innerHTML = "";
+function renderHotseatStrip() {
+  const strip = $("arenaLocalStrip");
+  strip.innerHTML = "";
   const keyMaps = [["Q", "W", "E", "R"], ["U", "I", "O", "P"], ["1", "2", "3", "4"]];
   arena.players.forEach((p, pIdx) => {
     const locked = arena.locks[p.id] !== undefined;
     const box = document.createElement("div");
-    box.className = `hs-box ${locked ? "locked" : ""}`;
-    box.innerHTML = `<strong style="color:${p.color};">${p.name}</strong><div class="p-sub">${locked ? "✅ Đã bí mật chốt!" : "Chọn kín A/B/C/D:"}</div>`;
+    box.className = `hs-strip-box ${locked ? "locked" : ""}`;
+    box.innerHTML = `<span style="font-weight:700; font-size:0.82rem; color:${p.color};">${p.name}</span>`;
     const row = document.createElement("div");
-    row.className = "hs-keys";
+    row.className = "hs-mini-keys";
     LETTERS.forEach((L, oIdx) => {
       const b = document.createElement("button");
-      b.type = "button"; b.className = "hs-key-btn";
+      b.type = "button";
+      b.className = "hs-mini-btn";
       b.disabled = locked;
-      b.textContent = `${L} (${keyMaps[pIdx][oIdx]})`;
+      b.textContent = keyMaps[pIdx][oIdx];
+      b.title = `Chọn ${L}`;
       b.addEventListener("click", () => lockArenaAnswer(p.id, oIdx));
       row.appendChild(b);
     });
     box.appendChild(row);
-    grid.appendChild(box);
+    strip.appendChild(box);
   });
 }
 
 function lockArenaAnswer(pid, optIdx) {
   if (arena.phase !== "question" || arena.locks[pid] !== undefined) return;
   arena.locks[pid] = { optIdx, lockedAt: performance.now() };
-  if (arena.kind === "local") renderHotseatPanels();
-  renderArenaPlayersBar($("arenaPlayersBar"), arena.kind === "online" ? net.myId : null);
+  if (arena.kind === "local") renderHotseatStrip();
+  renderArenaStageCowboys();
   if (arena.kind === "online" && net.isHost) {
     broadcastAll({ type: "PLAYER_LOCKED", pid });
   }
@@ -1471,21 +2468,18 @@ function endArenaMatch() {
 function renderArenaEndUI() {
   showScreen("arenaEnd");
   const sorted = [...arena.players].sort((a, b) => b.score - a.score);
-  $("podiumWinnerTitle").textContent = `🏆 ${sorted[0].name} VÔ ĐỊCH MIỀN VIỄN TÂY!`;
+  $("podiumWinnerTitle").textContent = `🏆 ${sorted[0].name} VÔ ĐỊCH!`;
   const bar = $("podiumStandings");
   bar.innerHTML = "";
-  const medals = ["🥇 Hạng 1", "🥈 Hạng 2", "🥉 Hạng 3"];
+  const medals = ["🥇 HẠNG 1", "🥈 HẠNG 2", "🥉 HẠNG 3"];
   sorted.forEach((p, idx) => {
     const c = document.createElement("div");
-    c.className = "p-card";
-    if (idx === 0) c.style.borderColor = "#f59e0b";
+    c.className = `wanted-card ${idx === 0 ? "rank-1" : ""}`;
     c.innerHTML = `
-      <div>
-        <div class="p-name">${medals[idx] || ""} — ${p.name}</div>
-        <div class="p-rank">${getCowboyRank(p.score)}</div>
-        <div class="p-sub">Thắng súng: ${p.sheriffWins} &bull; Phản xạ nhanh nhất: ${p.fastestMs ? p.fastestMs + " ms" : "—"}</div>
-      </div>
-      <div class="p-score">$${p.score}</div>
+      <div class="px-title" style="font-size:1.3rem;">${medals[idx] || ""}</div>
+      <div style="font-weight:800; font-size:1.05rem; margin:4px 0;">${p.name}</div>
+      <div class="px-mono" style="font-size:1.6rem;">$${p.score}</div>
+      <div style="font-size:0.8rem; margin-top:4px;">Sheriff: ${p.sheriffWins} • ${p.fastestMs ? p.fastestMs + " ms" : "—"}</div>
     `;
     bar.appendChild(c);
   });
@@ -1494,33 +2488,44 @@ function renderArenaEndUI() {
   rev.innerHTML = "";
   arena.history.forEach((item, idx) => {
     const div = document.createElement("div");
-    div.className = "review-item rev-ok";
+    div.className = "px-parchment";
+    div.style.padding = "10px 12px";
+    div.style.marginBottom = "8px";
     div.innerHTML = `
-      <div style="font-weight:700; margin-bottom:4px;">Câu ${idx + 1}: ${item.q.question}</div>
-      <div style="font-size:0.86rem; color:var(--success); margin-bottom:4px;"><strong>Đáp án đúng:</strong> ${LETTERS[item.q.answer]}. ${item.q.options[item.q.answer]}</div>
-      <div style="font-size:0.84rem; color:var(--text-muted);">${item.q.explanation}</div>
+      <div style="font-weight:700;">Câu ${idx + 1}: ${item.q.question}</div>
+      <div style="font-size:0.88rem; color:#0B5D2E; font-weight:700; margin:4px 0;">✓ ${LETTERS[item.q.answer]}. ${item.q.options[item.q.answer]}</div>
+      <div style="font-size:0.84rem;">${item.q.explanation}</div>
     `;
     rev.appendChild(div);
   });
 }
 $("arenaReviewBtn").addEventListener("click", () => $("arenaEndReviewList").classList.toggle("hidden"));
 $("arenaPlayAgainBtn").addEventListener("click", () => {
-  if (arena.kind === "local") $("homeBtn").click();
+  if (arena.kind === "local") exitToHome();
   else showScreen("home");
 });
 
 // ==================== ONLINE P2P (PEERJS) ====================
+function safeGetId() {
+  try {
+    const id = localStorage.getItem("dv_client_id") || ("p_" + Math.random().toString(36).slice(2, 9));
+    localStorage.setItem("dv_client_id", id);
+    return id;
+  } catch (e) {
+    return "p_" + Math.random().toString(36).slice(2, 9);
+  }
+}
+
 const net = {
   peer: null,
   isHost: false,
   roomCode: "",
-  myId: localStorage.getItem("dv_client_id") || ("p_" + Math.random().toString(36).slice(2, 9)),
+  myId: safeGetId(),
   myName: "Cao Bồi 1",
-  myColor: "#dc2626",
-  conns: {},     // peerId -> DataConnection (host only)
-  hostConn: null // client -> host DataConnection
+  myColor: "#E63946",
+  conns: {},
+  hostConn: null
 };
-localStorage.setItem("dv_client_id", net.myId);
 
 $("hatPicker").addEventListener("click", (e) => {
   const chip = e.target.closest(".hat-chip");
@@ -1549,7 +2554,7 @@ function peerOpts() {
 
 $("createRoomBtn").addEventListener("click", () => {
   if (typeof Peer === "undefined") {
-    $("onlineStatusMsg").textContent = "⚠️ Cần kết nối Internet để dùng PeerJS Online (hoặc chuyển sang tab Đấu 3 Người Trên 1 Máy).";
+    $("onlineStatusMsg").textContent = "⚠️ Cần Internet để dùng PeerJS Online (hoặc chọn tab 3P LOCAL).";
     return;
   }
   net.myName = ($("pNameInput").value || "Chủ Phòng").trim();
@@ -1567,13 +2572,11 @@ $("createRoomBtn").addEventListener("click", () => {
     $("hostSettingsBox").classList.remove("hidden");
     $("addBotBtn").classList.remove("hidden");
     $("guestWaitMsg").classList.add("hidden");
-    renderArenaPlayersBar($("lobbyPlayersBar"), net.myId);
+    renderLobbyPlayers();
   });
   net.peer.on("connection", (conn) => {
     conn.on("data", (data) => handleHostReceive(conn, data));
-    conn.on("close", () => {
-      delete net.conns[conn.peer];
-    });
+    conn.on("close", () => { delete net.conns[conn.peer]; });
   });
   net.peer.on("error", (err) => {
     $("onlineStatusMsg").textContent = "❌ Lỗi kết nối: " + err.type;
@@ -1585,7 +2588,8 @@ function handleHostReceive(conn, data) {
     net.conns[conn.peer] = conn;
     const existing = arena.players.find((p) => p.id === data.pid);
     if (existing) {
-      existing.name = data.name; existing.color = data.color;
+      existing.name = data.name;
+      existing.color = data.color;
     } else if (arena.players.length < 3) {
       arena.players.push({ id: data.pid, name: data.name, color: data.color, score: 0, isBot: false, fastestMs: null, sheriffWins: 0 });
     } else {
@@ -1593,7 +2597,7 @@ function handleHostReceive(conn, data) {
       return;
     }
     broadcastAll({ type: "LOBBY_STATE", players: arena.players });
-    renderArenaPlayersBar($("lobbyPlayersBar"), net.myId);
+    renderLobbyPlayers();
   } else if (data.type === "LOCK_ANSWER") {
     lockArenaAnswer(data.pid, data.optIdx);
   } else if (data.type === "DUEL_SHOT") {
@@ -1631,34 +2635,35 @@ $("joinRoomBtn").addEventListener("click", () => {
     conn.on("close", () => { $("onlineStatusMsg").textContent = "⚠️ Mất kết nối với Chủ phòng."; });
   });
   net.peer.on("error", (err) => {
-    $("onlineStatusMsg").textContent = "❌ Không tìm thấy phòng hoặc lỗi mạng: " + err.type;
+    $("onlineStatusMsg").textContent = "❌ Không tìm thấy phòng: " + err.type;
   });
 });
 
 function handleClientReceive(data) {
   if (data.type === "ROOM_FULL") {
     alert("Phòng đã đủ 3 người chơi!");
-    $("homeBtn").click();
+    exitToHome();
   } else if (data.type === "LOBBY_STATE") {
     arena.players = data.players;
-    renderArenaPlayersBar($("lobbyPlayersBar"), net.myId);
+    renderLobbyPlayers();
   } else if (data.type === "ROUND_START") {
     showScreen("arena");
     arena.phase = "question";
     arena.locks = {};
     arena.players = data.players;
     arena.roundIdx = data.roundIdx;
+    arena.timePerQ = data.timePerQ;
     arena.deck[data.roundIdx] = data.question;
     stopArenaTimers();
     renderArenaQuestionUI(data.question, data.roundIdx, data.total, data.timePerQ);
     arena.roundRemain = data.timePerQ;
     arena.roundTimer = setInterval(() => {
       arena.roundRemain = Math.max(0, arena.roundRemain - 1);
-      $("arenaTimerBadge").textContent = `⏱ ${arena.roundRemain}s`;
+      updateFuseBar();
     }, 1000);
   } else if (data.type === "PLAYER_LOCKED") {
     arena.locks[data.pid] = { optIdx: -1, lockedAt: 0 };
-    renderArenaPlayersBar($("arenaPlayersBar"), net.myId);
+    renderArenaStageCowboys();
   } else if (data.type === "DUEL_START") {
     stopArenaTimers();
     arena.phase = "duel";
@@ -1671,7 +2676,7 @@ function handleClientReceive(data) {
     stopArenaTimers();
     arena.phase = "reveal";
     arena.players = data.players;
-    renderRevealUI(data.summaryHtml, data.answer, data.explanation);
+    renderRevealUI(data.summaryLine, data.deltas || {}, data.answer, data.explanation);
   } else if (data.type === "MATCH_END") {
     stopArenaTimers();
     arena.players = data.players;
@@ -1682,36 +2687,36 @@ function handleClientReceive(data) {
 
 $("addBotBtn").addEventListener("click", () => {
   if (!net.isHost || arena.players.length >= 3) return;
-  const botColors = ["#059669", "#7c3aed", "#d97706"];
+  const botColors = ["#18A999", "#FFD13B", "#2563EB"];
   const n = arena.players.length + 1;
   arena.players.push({
-    id: "bot_" + n, name: "Bot Cao Bồi " + n,
+    id: "bot_" + n, name: "Bot " + n,
     color: botColors[n % botColors.length], score: 0, isBot: true, fastestMs: null, sheriffWins: 0
   });
   broadcastAll({ type: "LOBBY_STATE", players: arena.players });
-  renderArenaPlayersBar($("lobbyPlayersBar"), net.myId);
+  renderLobbyPlayers();
 });
 
 $("copyCodeBtn").addEventListener("click", () => {
   navigator.clipboard?.writeText(net.roomCode);
-  $("copyCodeBtn").textContent = "✅ Đã copy";
-  setTimeout(() => { $("copyCodeBtn").textContent = "📋 Copy Mã"; }, 1500);
+  $("copyCodeBtn").textContent = "✓ Đã copy";
+  setTimeout(() => { $("copyCodeBtn").textContent = "📋 Copy Mã"; }, 1400);
 });
 $("copyLinkBtn").addEventListener("click", () => {
   const url = location.href.split("?")[0] + "?room=" + net.roomCode;
   navigator.clipboard?.writeText(url);
-  $("copyLinkBtn").textContent = "✅ Đã copy link";
-  setTimeout(() => { $("copyLinkBtn").textContent = "🔗 Copy Link Mời"; }, 1500);
+  $("copyLinkBtn").textContent = "✓ Đã copy";
+  setTimeout(() => { $("copyLinkBtn").textContent = "🔗 Copy Link"; }, 1400);
 });
-$("leaveRoomBtn").addEventListener("click", () => $("homeBtn").click());
+$("leaveRoomBtn").addEventListener("click", exitToHome);
 
 $("startOnlineMatchBtn").addEventListener("click", () => {
   if (!net.isHost) return;
   if (arena.players.length < 2) {
-    alert("Cần ít nhất 2 người chơi (hoặc bấm Thêm Bot Cao Bồi để test)!");
+    alert("Cần ít nhất 2 người chơi (hoặc bấm + Thêm Bot để test)!");
     return;
   }
-  arena.players.forEach((p) => { p.score = 0; p.fastestMs = null; p.sheriffWins = 0; });
+  arena.players.forEach((p) => { p.score = 0; p.fastestMs = null; p.sheriffWins = 0; p.streak = 0; });
   arena.deck = buildArenaDeck($("arenaTypeSelect").value, $("arenaCountSelect").value);
   arena.roundIdx = 0;
   arena.timePerQ = Number($("arenaTimeSelect").value);
@@ -1720,13 +2725,13 @@ $("startOnlineMatchBtn").addEventListener("click", () => {
   startArenaRound();
 });
 
-// ==================== LOCAL 3-PLAYER START & KEYBOARD ====================
+// ==================== LOCAL 3P START & KEYBOARD ====================
 $("startLocalMatchBtn").addEventListener("click", () => {
   arena.kind = "local";
   arena.players = [
-    { id: "loc0", name: ($("hsName0").value || "Cao Bồi 1").trim(), color: "#dc2626", score: 0, isBot: false, fastestMs: null, sheriffWins: 0 },
-    { id: "loc1", name: ($("hsName1").value || "Cao Bồi 2").trim(), color: "#2563eb", score: 0, isBot: false, fastestMs: null, sheriffWins: 0 },
-    { id: "loc2", name: ($("hsName2").value || "Cao Bồi 3").trim(), color: "#059669", score: 0, isBot: false, fastestMs: null, sheriffWins: 0 }
+    { id: "loc0", name: ($("hsName0").value || "Cao Bồi Đỏ").trim(), color: "#E63946", score: 0, isBot: false, fastestMs: null, sheriffWins: 0, streak: 0 },
+    { id: "loc1", name: ($("hsName1").value || "Cao Bồi Xanh").trim(), color: "#2563EB", score: 0, isBot: false, fastestMs: null, sheriffWins: 0, streak: 0 },
+    { id: "loc2", name: ($("hsName2").value || "Cao Bồi Ngọc").trim(), color: "#18A999", score: 0, isBot: false, fastestMs: null, sheriffWins: 0, streak: 0 }
   ];
   arena.deck = buildArenaDeck($("localTypeSelect").value, $("localCountSelect").value);
   arena.roundIdx = 0;
@@ -1737,11 +2742,9 @@ $("startLocalMatchBtn").addEventListener("click", () => {
 });
 
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") $("imgModal").classList.add("hidden");
   if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA" || e.target.tagName === "SELECT") return;
   const k = e.key.toLowerCase();
 
-  // Arena keyboard controls
   if (!$("arenaScreen").classList.contains("hidden")) {
     if (arena.kind === "local" && arena.phase === "question") {
       const m0 = { q: 0, w: 1, e: 2, r: 3 };
@@ -1762,7 +2765,6 @@ document.addEventListener("keydown", (e) => {
     return;
   }
 
-  // Solo keyboard controls
   if (!$("quizScreen").classList.contains("hidden")) {
     if (["1", "2", "3", "4"].includes(k)) selectSoloOption(Number(k) - 1);
     else if (["a", "b", "c", "d"].includes(k)) selectSoloOption(["a", "b", "c", "d"].indexOf(k));
@@ -1772,7 +2774,7 @@ document.addEventListener("keydown", (e) => {
   }
 });
 
-// ==================== SOLO PRACTICE MODE ====================
+// ==================== 1P SOLO PRACTICE MODE ====================
 const solo = {
   selectedLectures: new Set([1, 2, 3, 4, 5, 6, 7, 8]),
   typeFilter: "all",
@@ -1806,15 +2808,17 @@ function renderSoloSetup() {
     const label = document.createElement("label");
     label.className = "lecture-item";
     const cb = document.createElement("input");
-    cb.type = "checkbox"; cb.checked = solo.selectedLectures.has(lec.id);
+    cb.type = "checkbox";
+    cb.checked = solo.selectedLectures.has(lec.id);
     cb.addEventListener("change", () => {
       if (cb.checked) solo.selectedLectures.add(lec.id);
       else solo.selectedLectures.delete(lec.id);
       updateSoloInfo();
     });
     const span = document.createElement("span");
-    span.innerHTML = `<span class="lec-badge">${lec.title.split(":")[0]} (15 câu)</span>${lec.title.split(":")[1].trim()}`;
-    label.appendChild(cb); label.appendChild(span);
+    span.textContent = lec.title;
+    label.appendChild(cb);
+    label.appendChild(span);
     container.appendChild(label);
   });
   updateSoloInfo();
@@ -1823,7 +2827,9 @@ function renderSoloSetup() {
 function updateSoloInfo() {
   const avail = getSoloPool().length;
   $("startSoloBtn").disabled = avail === 0;
-  $("setupInfo").textContent = avail === 0 ? "Không có câu hỏi khớp bộ lọc." : `Đã chọn ${solo.selectedLectures.size}/8 bài (${avail} câu) → Sẽ làm ${Math.min(avail, solo.count)} câu.`;
+  $("setupInfo").textContent = avail === 0
+    ? "Không có câu khớp bộ lọc"
+    : `${solo.selectedLectures.size}/8 bài • ${Math.min(avail, solo.count)}/${avail} câu`;
 }
 
 $("selectAllBtn").addEventListener("click", () => { LECTURES.forEach((l) => solo.selectedLectures.add(l.id)); renderSoloSetup(); });
@@ -1858,12 +2864,12 @@ function buildSoloDeck(custom = null) {
 function stopSoloTimer() { if (solo.timerHandle) { clearInterval(solo.timerHandle); solo.timerHandle = null; } }
 function startSoloTimer() {
   stopSoloTimer();
-  $("timerText").textContent = "⏱ 00:00";
+  $("timerText").textContent = "00:00";
   solo.timerHandle = setInterval(() => {
     solo.timerSec++;
     const m = String(Math.floor(solo.timerSec / 60)).padStart(2, "0");
     const s = String(solo.timerSec % 60).padStart(2, "0");
-    $("timerText").textContent = `⏱ ${m}:${s}`;
+    $("timerText").textContent = `${m}:${s}`;
   }, 1000);
 }
 
@@ -1886,10 +2892,8 @@ function renderSoloQuestion() {
     $("qFigure").classList.add("hidden"); $("qFigureImg").src = "";
   }
 
-  $("progressBar").style.width = `${Math.round(((idx + 1) / total) * 100)}%`;
-  $("answeredCount").textContent = `${Object.keys(solo.userAnswers).length}/${total} đã chọn`;
-  $("flagBtn").textContent = solo.flagged.has(idx) ? "🚩 Đã đánh dấu" : "🏳️ Đánh dấu";
-  $("flagBtn").classList.toggle("btn-warn", solo.flagged.has(idx));
+  $("answeredCount").textContent = `${Object.keys(solo.userAnswers).length}/${total}`;
+  $("flagBtn").textContent = solo.flagged.has(idx) ? "🚩 Đã đánh dấu" : "🏳️";
 
   const optsEl = $("optionsContainer"); optsEl.innerHTML = "";
   const userChoice = solo.userAnswers[idx];
@@ -1911,10 +2915,10 @@ function renderSoloQuestion() {
   const expBox = $("explanationBox");
   if (isRevealed) {
     const ok = userChoice === q.answer;
-    expBox.className = `explanation-box ${ok ? "is-correct" : "is-wrong"}`;
-    expBox.innerHTML = `<div style="font-weight:700; margin-bottom:4px;">${ok ? "✅ Chính xác!" : `❌ Chưa đúng — Đáp án đúng: ${LETTERS[q.answer]}`}</div><div>${q.explanation}</div>`;
+    expBox.classList.remove("hidden");
+    expBox.innerHTML = `<div style="font-weight:800; color:${ok ? "#0B5D2E" : "#B91C1C"}; margin-bottom:4px;">${ok ? "✓ Chính xác!" : `✕ Chưa đúng — Đáp án đúng: ${LETTERS[q.answer]}`}</div><div>${q.explanation}</div>`;
   } else {
-    expBox.className = "explanation-box hidden";
+    expBox.classList.add("hidden");
   }
 
   $("prevBtn").disabled = idx === 0;
@@ -1954,7 +2958,7 @@ $("nextBtn").addEventListener("click", () => { if (solo.currentIndex < solo.deck
 
 $("submitBtn").addEventListener("click", () => {
   const un = solo.deck.length - Object.keys(solo.userAnswers).length;
-  if (un > 0 && !confirm(`Bạn còn ${un} câu chưa trả lời. Bạn có chắc muốn nộp bài?`)) return;
+  if (un > 0 && !confirm(`Còn ${un} câu chưa chọn. Nộp bài luôn?`)) return;
   stopSoloTimer();
   showScreen("result");
   let correct = 0;
@@ -1970,15 +2974,15 @@ $("submitBtn").addEventListener("click", () => {
   const s = String(solo.timerSec % 60).padStart(2, "0");
   $("statTime").textContent = `${m}:${s}`;
   $("statWrong").textContent = String(total - correct);
-  $("scoreMsg").textContent = pct >= 85 ? "Xuất sắc!" : (pct >= 65 ? "Khá tốt, ôn thêm các chương yếu nhé!" : "Cần xem lại kỹ đề cương PDF!");
+  $("scoreMsg").textContent = pct >= 85 ? "Huyền Thoại Viễn Tây!" : (pct >= 65 ? "Khá tốt, ôn thêm các chương yếu nhé!" : "Cần xem lại kỹ đề cương!");
 
   const chart = $("lectureChart"); chart.innerHTML = "";
   LECTURES.forEach((l) => {
     const st = byLec[l.id]; if (!st.total) return;
     const p = Math.round((st.ok / st.total) * 100);
-    const color = p >= 75 ? "var(--success)" : p >= 50 ? "var(--warn)" : "var(--danger)";
+    const color = p >= 75 ? "var(--success)" : p >= 50 ? "var(--gold)" : "var(--danger)";
     const row = document.createElement("div"); row.className = "bar-row";
-    row.innerHTML = `<div style="font-weight:600;">${l.title}</div><div class="bar-track"><div class="bar-fill" style="width:${p}%; background:${color};"></div></div><div style="text-align:right; font-weight:700;">${st.ok}/${st.total} (${p}%)</div>`;
+    row.innerHTML = `<div style="font-weight:600;">${l.title}</div><div class="bar-track"><div class="bar-fill" style="width:${p}%; background:${color};"></div></div><div class="px-mono" style="text-align:right;">${st.ok}/${st.total} (${p}%)</div>`;
     chart.appendChild(row);
   });
   $("retryWrongBtn").disabled = (total - correct) === 0;
@@ -1999,16 +3003,18 @@ function renderSoloReview() {
     if (solo.reviewFilter === "wrong" && isOk) return;
     if (solo.reviewFilter === "flagged" && !solo.flagged.has(idx)) return;
     const div = document.createElement("div");
-    div.className = `review-item ${isOk ? "rev-ok" : "rev-bad"}`;
+    div.className = "px-parchment";
+    div.style.padding = "10px 12px";
+    div.style.marginBottom = "8px";
     const userTxt = ans !== undefined ? `${LETTERS[ans]}. ${q.options[ans]}` : "<em>Chưa chọn</em>";
     const rightTxt = `${LETTERS[q.answer]}. ${q.options[q.answer]}`;
-    const imgHtml = (q.imageKey && QUIZ_IMAGES[q.imageKey]) ? `<div class="q-figure" style="margin:8px 0;"><img src="${QUIZ_IMAGES[q.imageKey]}" onclick="openModal(this.src)" style="max-height:200px;" alt="Biểu đồ"></div>` : "";
+    const imgHtml = (q.imageKey && QUIZ_IMAGES[q.imageKey]) ? `<div style="margin:6px 0;"><img src="${QUIZ_IMAGES[q.imageKey]}" onclick="openModal(this.src)" style="max-height:170px; border:3px solid #140B08; cursor:pointer;" alt="Biểu đồ"></div>` : "";
     div.innerHTML = `
-      <div style="display:flex; justify-content:space-between; margin-bottom:6px;"><span class="badge">Bài ${q.lecture} • Câu ${idx + 1}</span><span style="font-weight:700; color:${isOk ? "var(--success)" : "var(--danger)"};">${isOk ? "✅ Đúng" : "❌ Sai"}</span></div>
-      <div style="font-weight:600; margin-bottom:6px;">${q.question}</div>${imgHtml}
+      <div style="display:flex; justify-content:space-between; margin-bottom:4px; font-weight:700;"><span>Bài ${q.lecture} • Câu ${idx + 1}</span><span style="color:${isOk ? "#0B5D2E" : "#B91C1C"};">${isOk ? "✓ Đúng" : "✕ Sai"}</span></div>
+      <div style="font-weight:700; margin-bottom:4px;">${q.question}</div>${imgHtml}
       <div style="font-size:0.86rem;"><strong>Bạn chọn:</strong> ${userTxt}</div>
-      ${!isOk ? `<div style="font-size:0.86rem; color:var(--success);"><strong>Đáp án đúng:</strong> ${rightTxt}</div>` : ""}
-      <div style="font-size:0.84rem; color:var(--text-muted); margin-top:4px;"><strong>Giải thích:</strong> ${q.explanation}</div>
+      ${!isOk ? `<div style="font-size:0.86rem; color:#0B5D2E;"><strong>Đáp án đúng:</strong> ${rightTxt}</div>` : ""}
+      <div style="font-size:0.84rem; margin-top:4px;"><strong>Giải thích:</strong> ${q.explanation}</div>
     `;
     list.appendChild(div);
   });
@@ -2027,11 +3033,9 @@ $("retryWrongBtn").addEventListener("click", () => {
 });
 $("restartBtn").addEventListener("click", () => showScreen("home"));
 
-// Auto-fill ?room=XXXXX from invite link
 const urlRoom = new URLSearchParams(location.search).get("room");
 if (urlRoom) $("joinCodeInput").value = urlRoom.toUpperCase().slice(0, 5);
 
-initTheme();
 renderSoloSetup();
 </script>
 </body>
