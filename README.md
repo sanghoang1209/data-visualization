@@ -1,32 +1,71 @@
-# 🤠 Trực Quan Hóa Dữ Liệu (Data Visualization) — 24KDL1
+<div align="center">
 
-Kho lưu trữ tài liệu bài giảng, đề cương ôn tập tổng hợp (kèm biểu đồ minh họa) và **Game Đấu Trường Cao Bồi / Quiz Trắc nghiệm 120 câu** cho học phần **Trực Quan Hóa Dữ Liệu** (Khoa Toán-Tin Học, Trường Đại học Khoa học Tự nhiên — ĐHQG TP.HCM), tổng hợp theo 8 bài giảng của **TS. Tô Đức Khánh**.
+# 🤠 SUNSET SHOWDOWN — Trực Quan Hóa Dữ Liệu (24KDL1)
 
-## 🌐 Chơi Online & Tải Tài Liệu Trực Tiếp
+**Đấu trường Cao bồi 16-bit Pixel Arcade & Đề cương Ôn tập 120 câu** cho học phần **Trực Quan Hóa Dữ Liệu** (Khoa Toán–Tin Học, Trường ĐH Khoa học Tự nhiên — ĐHQG TP.HCM), biên soạn theo 8 bài giảng của **TS. Tô Đức Khánh**.
 
-- **Chơi Game & Làm Quiz Online:** https://sanghoang1209.github.io/data-visualization/
-- **Đọc / Tải Đề cương PDF (18 trang):** https://sanghoang1209.github.io/data-visualization/On_Tap_Truc_Quan_Hoa_Du_Lieu.pdf
+[![Play Online](https://img.shields.io/badge/🎮_Chơi_Online-GitHub_Pages-FFD13B?style=for-the-badge&labelColor=1C100D)](https://sanghoang1209.github.io/data-visualization/)
+[![PDF Study Guide](https://img.shields.io/badge/📄_Đề_Cương_PDF-18_Trang-FF6B2B?style=for-the-badge&labelColor=1C100D)](https://sanghoang1209.github.io/data-visualization/On_Tap_Truc_Quan_Hoa_Du_Lieu.pdf)
+[![Questions](https://img.shields.io/badge/❓_Ngân_Hàng-120_Câu_Bẫy-18A999?style=for-the-badge&labelColor=1C100D)](#-ngân-hàng-câu-hỏi--nội-dung-8-bài)
+[![Multiplayer](https://img.shields.io/badge/🌐_P2P_Multiplayer-PeerJS_WebRTC-2ECC71?style=for-the-badge&labelColor=1C100D)](#-chế-độ-chơi--cơ-chế-đấu-súng)
 
-## 📁 Cấu trúc thư mục
+</div>
+
+---
+
+## ✨ Điểm nổi bật của **Sunset Showdown (16-Bit Pixel Arcade)**
+
+- 🎨 **Đồ họa 16-bit & 2 lớp Canvas (`#worldCanvas` + `#fxCanvas`):** Thị trấn hoàng hôn kiểu *Sunset Riders* (mây trôi, kền kền, Saloon & Sheriff nhấp nháy đèn, tia lửa dây ngòi Dynamite, vỏ đạn văng, lỗ đạn, khói súng và mưa xu vàng).
+- 🤠 **4 Nhân vật riêng biệt:** **Billy** (Sheriff), **Cormano** (Poncho), **Scarlett** (Thợ Săn), **Doc Iron** (Con Bạc) với 7 tư thế hoạt ảnh (`idle`, `cocked`, `twitch`, `shoot`, `foul`, `victory`, `dead` ngã bệt kèm mũ bay).
+- 🔫 **Đấu súng điện ảnh kiểu *Ready Steady Bang*:**
+  - Nhịp 3 bước `READY...` → `STEADY...` (cắt cảnh đôi mắt kiểu Sergio Leone + tiếng tim đập) → bẫy gió thổi giả `💨 GIÓ THỔI!` → `BẮN!`.
+  - **Bắn trước hạ gục ngay:** Ai bóp cò hợp lệ trước sẽ kết liễu đối thủ tức thì; bấm sớm trước chữ `BẮN!` bị xử **Cướp cò** thua ngay.
+  - **Công bằng trên điện thoại & mạng:** Bắt sự kiện `pointerdown` không độ trễ trên màn hình cảm ứng + cửa sổ bù ping **`90ms`** cho `3P ONLINE`.
+- 💰 **Cơ chế giữ nhịp & lật kèo:**
+  - **🥈 Đạn Bạc (`CƯỢC ×2`):** 2 viên/trận — nhân đôi điểm khi thắng (hoặc `−$100` nếu sai).
+  - **🎯 Most Wanted (`WANTED +$120`):** Hạ gục người dẫn đầu ở màn đọ súng để cướp thẳng `+$120`.
+  - **👀 Khán giả tương tác:** Người thứ 3 có thể **đặt cược `$30`** và **ném cà chua `🍅` / biểu cảm (`🔥`, `💀`, `👏`)** trực tiếp lên sân khấu.
+- 🔊 **Âm thanh Chiptune Web Audio:** Tổng hợp 100% không cần file ngoài (huýt sáo viễn tây, tiếng lên nòng, tiếng súng, tim đập, xu vàng + nhạc nền `[🎵]` bật/tắt tùy ý).
+
+---
+
+## 🎮 Chế độ chơi & Cơ chế đấu súng
+
+| Chế độ | Mô tả | Điều khiển nhanh |
+| :--- | :--- | :--- |
+| **⚡ Đấu Nhanh với 2 Bot** | Vào trận 3 cao bồi ngay trong 1 chạm để luyện phản xạ & kiến thức | Chọn `1–4` / `A–D` • Đọ súng `SPACE` / Chạm |
+| **🌐 3P Online (P2P)** | Tạo mã phòng 5 ký tự / link mời (`?room=XXXXX`) qua PeerJS WebRTC | Bù ping `90ms` • Khán giả cược `$30` & ném `🍅` |
+| **🎮 3P Local (1 Máy)** | 3 người chơi chung 1 bàn phím | P1 `QWER` (`S` bạc, `A` bắn) • P2 `UIOP` (`K` bạc, `L` bắn) • P3 `1234` (`0` bạc) • Khán giả `Z/M` cược, `CVBN` emote |
+| **🎯 1P Săn Boss** | Chiến đấu với **8 Boss đại diện 8 bài giảng** (*El Gráfico* → *Monte Carlo*), mở Hồ sơ Truy nã (`📜`) & Đọ súng thưởng (có chế độ `⚡ Ôn Nhanh`) | Chọn `1–4` / `A–D` • `←` / `→` chuyển câu • `F` đánh dấu |
+
+---
+
+## 📚 Ngân hàng câu hỏi & Nội dung 8 bài
+
+- **120 câu trắc nghiệm bẫy** (`15` câu/bài × `8` bài), độ dài phương án cân bằng (`25.0%` câu đúng dài nhất — loại bỏ mẹo chọn câu dài nhất).
+- **16 câu đọc biểu đồ trực quan** nhúng sẵn ảnh sắc nét (hỗ trợ bấm phóng to toàn màn hình).
+
+<details>
+<summary><strong>Xem danh sách 8 Bài giảng & 8 Boss tương ứng</strong></summary>
+
+1. **Bài 1:** Giới thiệu, Dữ liệu & Thẩm mỹ — *Boss: El Gráfico (`$300`)*
+2. **Bài 2:** Hệ tọa độ, Trục & Thang màu — *Boss: Mad Scales (`$350`)*
+3. **Bài 3:** Biểu đồ dữ liệu định tính — *Boss: Pie Bandit (`$400`)*
+4. **Bài 4:** Biểu đồ dữ liệu định lượng — *Boss: Outlier Kid (`$450`)*
+5. **Bài 5:** Đa biến, PCA & Phân cụm — *Boss: Dr. Eigen (`$500`)*
+6. **Bài 6:** Dữ liệu chuỗi thời gian — *Boss: Chrono Joe (`$550`)*
+7. **Bài 7:** Xu hướng & Phân rã thời gian — *Boss: Trend Reaper (`$600`)*
+8. **Bài 8:** Kết quả thống kê & Bất định — *Boss: Monte Carlo (`$650`)*
+
+</details>
+
+---
+
+## 📁 Cấu trúc kho lưu trữ
 
 | Tệp / Thư mục | Mô tả |
 | :--- | :--- |
-| `bài giảng/` | 8 slide bài giảng gốc (`lecture_01` → `lecture_08`) của TS. Tô Đức Khánh |
-| `On_Tap_Truc_Quan_Hoa_Du_Lieu.pdf` | Đề cương ôn tập tổng hợp 18 trang: Bảng Cheat Sheet chọn biểu đồ, lý thuyết & công thức 8 chương kèm ~30 biểu đồ minh họa trích từ bài giảng, phụ lục 16 câu tự luận & đọc biểu đồ kèm gợi ý giải |
-| `Quiz_On_Tap_Truc_Quan_Hoa_Du_Lieu.html` | Ứng dụng web **Đấu Trường Cao Bồi** (120 câu: 15 câu/bài × 8 bài, gồm 16 câu đọc biểu đồ trực quan), giao diện Wild West Gamification (Bounty `$`, cấp bậc Sheriff, chuỗi thắng `🔥`) |
-| `index.html` | Trang chuyển hướng tự động (giữ nguyên `?room=`) vào `Quiz_On_Tap_Truc_Quan_Hoa_Du_Lieu.html` cho GitHub Pages |
-
-## 🎮 3 Chế độ chơi trong Đấu Trường Cao Bồi
-
-1. **🤠 Đấu 3 Người Online qua Mã Phòng (PeerJS WebRTC P2P):**
-   - Chủ phòng tạo mã phòng 5 ký tự và gửi **Link mời (`?room=XXXXX`)** cho 2 người bạn mở trên điện thoại hoặc laptop.
-   - **Cơ chế Conflict & Bắn Súng Cao Bồi:**
-     - **Đồng thuận đúng:** `+$100` (+ thưởng tốc độ tối đa `+$20`, chuỗi thắng `+$25`).
-     - **Conflict 2 phe:** 2 đại diện bước vào màn đọ súng cao bồi 1v1.
-     - **Conflict 3 phe (3 đáp án khác nhau):** Đấu loại 2 hiệp — 2 người chốt chậm hơn bắn Hiệp 1, **người thắng qua vòng** bước vào Hiệp 2 bắn với người chốt nhanh nhất.
-     - **Công bằng không lệch ping:** Client tự đo phản xạ (`ms`) kể từ lúc hiệu lệnh `DRAW!` bật sáng trên máy mình; bấm sớm bị xử **Cướp cò**.
-     - **Luật Sheriff:** Thắng súng & chốt **ĐÚNG `+$200`**; thắng súng nhưng chốt **SAI `−$75`** (người bị bắn nhưng chọn ĐÚNG vẫn nhận **`+$100`**).
-2. **🎮 Đấu 3 Người Trên 1 Máy (Offline):**
-   - Chơi chung 1 laptop bằng 3 cụm phím riêng (`Q/W/E/R`, `U/I/O/P`, `1/2/3/4`) và bắn súng bằng phím `A` vs `L`.
-3. **📖 Tự Ôn Tập 1 Người (Offline):**
-   - Luyện 120 câu theo từng chương, lọc riêng 16 câu đọc biểu đồ, xem giải thích chi tiết, thống kê tỷ lệ đúng theo 8 bài và ôn lại câu làm sai.
+| `Quiz_On_Tap_Truc_Quan_Hoa_Du_Lieu.html` | Ứng dụng web **Sunset Showdown** tự chứa hoàn toàn (chơi Offline được cho Local / Solo / Bot) |
+| `On_Tap_Truc_Quan_Hoa_Du_Lieu.pdf` | Đề cương ôn tập tổng hợp 18 trang: Cheat Sheet chọn biểu đồ, lý thuyết 8 chương kèm ~30 hình minh họa & phụ lục giải thích |
+| `index.html` | Trang chuyển hướng tự động (giữ nguyên `?room=`) cho GitHub Pages |
+| `bài giảng/` | 8 slide bài giảng gốc (`lecture_01` → `lecture_08`) |
