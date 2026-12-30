@@ -1152,6 +1152,9 @@ body.duel-kill-flash #duelOverlay {
   box-shadow: var(--shadow-md);
   cursor: pointer;
   transition: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
 }
 
 .draw-btn.waiting { background: var(--arcade-wood); color: var(--parchment-dim); }
@@ -1163,6 +1166,93 @@ body.duel-kill-flash #duelOverlay {
 .draw-btn.won { background: var(--success); color: var(--on-success); }
 .draw-btn.dead { background: #1E110E; color: #94A3B8; opacity: 0.72; }
 
+/* Spectator Saloon Bar, Crowd Bets & Floating Emotes */
+.duel-emote-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 44;
+  overflow: hidden;
+}
+
+.floating-emote {
+  position: absolute;
+  bottom: 92px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  background: var(--arcade-panel);
+  border: 3px solid var(--ink);
+  box-shadow: var(--shadow-sm);
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--gold);
+  white-space: nowrap;
+  animation: emoteArc 1.05s steps(10) forwards;
+}
+
+.floating-emote.is-tomato {
+  background: #450A0A;
+  border-color: var(--danger);
+  animation: tomatoArc 0.65s steps(8) forwards;
+}
+
+@keyframes emoteArc {
+  0% { transform: translate(-50%, 10px) scale(0.8); opacity: 1; }
+  75% { transform: translate(-50%, -145px) scale(1.1); opacity: 1; }
+  100% { transform: translate(-50%, -195px) scale(1); opacity: 0; }
+}
+
+@keyframes tomatoArc {
+  0% { transform: translate(-50%, 20px) scale(0.9); opacity: 1; }
+  75% { transform: translate(-50%, -115px) scale(1.25); opacity: 1; }
+  100% { transform: translate(-50%, -105px) scale(1.5); opacity: 0; }
+}
+
+.crowd-bets-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 4px;
+  min-height: 20px;
+}
+
+.crowd-bet-chip {
+  padding: 1px 6px;
+  background: var(--gold);
+  color: var(--on-gold);
+  border: 2px solid var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 800;
+}
+
+.duel-spectator-bar {
+  width: 100%;
+  max-width: 960px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 6px 10px;
+  background: var(--arcade-wood-dark);
+  border: 3px solid var(--ink);
+}
+
+.spec-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.spec-bet-btn { padding: 5px 10px; font-size: 0.82rem; touch-action: manipulation; }
+.spec-bet-btn.picked { background: var(--success); color: var(--on-success); }
+.spec-emote-btn {
+  width: 34px;
+  height: 32px;
+  padding: 0;
+  font-size: 1rem;
+  touch-action: manipulation;
+}
+
 @media (max-width: 680px) {
   .eye-panel { height: 44px; }
   .duel-stage-center { padding-bottom: 12px; }
@@ -1172,6 +1262,7 @@ body.duel-kill-flash #duelOverlay {
   .duel-center-call { min-width: 100px; padding-bottom: 24px; }
   .duel-paddles { gap: 8px; }
   .draw-btn { padding: 10px 12px; font-size: 1.25rem; }
+  .duel-spectator-bar { justify-content: center; padding: 5px 6px; gap: 6px; }
 }
 
 /* ==================== 1P BOUNTY HUNT BOSS STAGE ==================== */
@@ -1694,6 +1785,8 @@ dialog.px-dialog::backdrop { background: rgba(20, 11, 8, 0.80); }
       <div class="eye-panel" id="duelRightEye"></div>
     </div>
 
+    <div id="duelEmoteLayer" class="duel-emote-layer"></div>
+
     <div class="duel-stage-center">
       <div class="duel-fighters-row">
         <div id="duelLeftSlot" class="duel-actor" style="margin:0 auto;">
@@ -1704,6 +1797,7 @@ dialog.px-dialog::backdrop { background: rgba(20, 11, 8, 0.80); }
             <span class="cowboy-plate-name" id="duelLeftName"></span>
             <span class="cowboy-plate-score" id="duelLeftChoice"></span>
           </div>
+          <div id="duelLeftBets" class="crowd-bets-row"></div>
         </div>
 
         <div class="duel-center-call">
@@ -1720,6 +1814,7 @@ dialog.px-dialog::backdrop { background: rgba(20, 11, 8, 0.80); }
             <span class="cowboy-plate-name" id="duelRightName"></span>
             <span class="cowboy-plate-score" id="duelRightChoice"></span>
           </div>
+          <div id="duelRightBets" class="crowd-bets-row"></div>
         </div>
       </div>
     </div>
@@ -1729,6 +1824,20 @@ dialog.px-dialog::backdrop { background: rgba(20, 11, 8, 0.80); }
       <div id="localDuelBtns" class="duel-paddles hidden">
         <button type="button" id="localShootLeftBtn" class="draw-btn waiting">[ PHÍM A ] RÚT SÚNG</button>
         <button type="button" id="localShootRightBtn" class="draw-btn waiting">[ PHÍM L ] RÚT SÚNG</button>
+      </div>
+      <div id="duelSpectatorBar" class="duel-spectator-bar hidden">
+        <div class="spec-group">
+          <span class="px-mono" id="specRoleLabel" style="font-size:0.78rem; color:var(--gold);">👀 KHÁN GIẢ:</span>
+          <button type="button" class="px-btn px-btn-gold spec-bet-btn" id="specBetLeftBtn">💰 Cược $30 Trái</button>
+          <button type="button" class="px-btn px-btn-gold spec-bet-btn" id="specBetRightBtn">💰 Cược $30 Phải</button>
+          <span id="specBetStatus" class="px-mono" style="font-size:0.78rem; color:var(--gold);"></span>
+        </div>
+        <div class="spec-group" id="specEmoteGroup">
+          <button type="button" class="px-btn px-btn-dark spec-emote-btn" data-emote="🔥" title="Cổ vũ [C]">🔥</button>
+          <button type="button" class="px-btn px-btn-dark spec-emote-btn" data-emote="🍅" title="Ném cà chua [V]">🍅</button>
+          <button type="button" class="px-btn px-btn-dark spec-emote-btn" data-emote="💀" title="Sợ hãi [B]">💀</button>
+          <button type="button" class="px-btn px-btn-dark spec-emote-btn" data-emote="👏" title="Vỗ tay [N]">👏</button>
+        </div>
       </div>
       <span id="duelSubline" style="font-size:0.82rem; color:var(--parchment-dim); font-weight:700;"></span>
     </div>
@@ -2877,8 +2986,10 @@ const arena = {
   duelSteadyHandle: null,
   duelFakeoutHandle: null,
   duelHeartHandle: null,
+  duelPingHandle: null,
   botTimers: [],
   history: [],
+  roundBetDeltas: {},
   isBonusSoloDuel: false
 };
 
@@ -2889,6 +3000,7 @@ function stopArenaTimers() {
   if (arena.duelSteadyHandle) { clearTimeout(arena.duelSteadyHandle); arena.duelSteadyHandle = null; }
   if (arena.duelFakeoutHandle) { clearTimeout(arena.duelFakeoutHandle); arena.duelFakeoutHandle = null; }
   if (arena.duelHeartHandle) { clearInterval(arena.duelHeartHandle); arena.duelHeartHandle = null; }
+  if (arena.duelPingHandle) { clearTimeout(arena.duelPingHandle); arena.duelPingHandle = null; }
   arena.botTimers.forEach((t) => clearTimeout(t));
   arena.botTimers = [];
 }
@@ -3142,7 +3254,7 @@ function startDuel(duelCfg) {
   arena.isBonusSoloDuel = false;
   const waitMs = 2400 + Math.floor(Math.random() * 2100);
   const fakeoutAt = Math.random() < 0.35 ? Math.round(waitMs * 0.58) : 0;
-  arena.duel = { ...duelCfg, waitMs, fakeoutAt, drawShownAt: 0, shots: {}, resolved: false };
+  arena.duel = { ...duelCfg, waitMs, fakeoutAt, drawShownAt: 0, shots: {}, bets: {}, resolved: false };
   if (arena.kind === "online" && net.isHost) {
     broadcastAll({ type: "DUEL_START", duel: arena.duel, players: arena.players });
   }
@@ -3155,9 +3267,137 @@ function clearDuelHandles() {
   if (arena.duelSteadyHandle) { clearTimeout(arena.duelSteadyHandle); arena.duelSteadyHandle = null; }
   if (arena.duelFakeoutHandle) { clearTimeout(arena.duelFakeoutHandle); arena.duelFakeoutHandle = null; }
   if (arena.duelHeartHandle) { clearInterval(arena.duelHeartHandle); arena.duelHeartHandle = null; }
+  if (arena.duelPingHandle) { clearTimeout(arena.duelPingHandle); arena.duelPingHandle = null; }
   arena.botTimers.forEach((t) => clearTimeout(t));
   arena.botTimers = [];
 }
+
+function getSpectatorPidForDevice() {
+  const d = arena.duel;
+  if (!d || d.isBonus) return null;
+  if (arena.kind === "local") {
+    const p3 = arena.players.find((p) => p.id !== d.leftId && p.id !== d.rightId);
+    return p3 ? p3.id : null;
+  }
+  const myId = getMyArenaId();
+  if (myId && myId !== d.leftId && myId !== d.rightId) return myId;
+  return null;
+}
+
+function renderDuelCrowdBets() {
+  const d = arena.duel;
+  const lBox = $("duelLeftBets"), rBox = $("duelRightBets");
+  lBox.innerHTML = ""; rBox.innerHTML = "";
+  if (!d || !d.bets) return;
+  Object.entries(d.bets).forEach(([pid, side]) => {
+    const p = arena.players.find((x) => x.id === pid);
+    if (!p) return;
+    const chip = document.createElement("span");
+    chip.className = "crowd-bet-chip";
+    chip.textContent = `🎲 ${p.name} $30`;
+    (side === "left" ? lBox : rBox).appendChild(chip);
+  });
+
+  const specPid = getSpectatorPidForDevice();
+  if (specPid) {
+    const mySide = d.bets[specPid];
+    const locked = Boolean(mySide) || d.drawShownAt > 0 || d.resolved;
+    $("specBetLeftBtn").disabled = locked;
+    $("specBetRightBtn").disabled = locked;
+    $("specBetLeftBtn").classList.toggle("picked", mySide === "left");
+    $("specBetRightBtn").classList.toggle("picked", mySide === "right");
+    if (mySide) {
+      const pTarget = arena.players.find((x) => x.id === (mySide === "left" ? d.leftId : d.rightId));
+      $("specBetStatus").textContent = `✓ Đã cược $30 cho ${pTarget?.name || ""}`;
+    }
+  }
+}
+
+function lockSpectatorBetsUI() {
+  const d = arena.duel;
+  const specPid = getSpectatorPidForDevice();
+  if (!d || !specPid) return;
+  $("specBetLeftBtn").disabled = true;
+  $("specBetRightBtn").disabled = true;
+  if (!d.bets || !d.bets[specPid]) $("specBetStatus").textContent = "🔒 Hết giờ cược";
+}
+
+function placeDuelBet(pid, side) {
+  const d = arena.duel;
+  if (!d || d.resolved || d.drawShownAt > 0 || !pid) return;
+  if (pid === d.leftId || pid === d.rightId) return;
+  if (!d.bets) d.bets = {};
+  if (d.bets[pid]) return;
+
+  if (arena.kind === "online" && !net.isHost) {
+    d.bets[pid] = side;
+    SFX.cock();
+    renderDuelCrowdBets();
+    net.hostConn?.send({ type: "DUEL_BET", pid, side });
+    return;
+  }
+  d.bets[pid] = side;
+  SFX.cock();
+  renderDuelCrowdBets();
+  if (arena.kind === "online" && net.isHost) {
+    broadcastAll({ type: "DUEL_BET_SYNC", bets: d.bets });
+  }
+}
+
+let lastEmoteAt = 0;
+function spawnDuelEmote(name, emoji) {
+  const layer = $("duelEmoteLayer");
+  if (!layer) return;
+  const el = document.createElement("div");
+  const isTomato = emoji === "🍅";
+  el.className = `floating-emote ${isTomato ? "is-tomato" : ""}`;
+  const xPct = isTomato ? (Math.random() < 0.5 ? 24 + Math.random() * 14 : 62 + Math.random() * 14) : (18 + Math.random() * 64);
+  el.style.left = `${xPct}%`;
+  el.innerHTML = `<span>${emoji}</span><span style="font-size:0.74rem;">${name}</span>`;
+  layer.appendChild(el);
+
+  if (isTomato) {
+    setTimeout(() => {
+      const rect = el.getBoundingClientRect();
+      FX.burstSparks(rect.left + rect.width / 2, rect.top + rect.height / 2, "#E63946");
+      playTone(185, 0.08, "sawtooth", 0.05, 90);
+    }, 440);
+  } else {
+    const rect = el.getBoundingClientRect();
+    FX.burstSparks(rect.left + rect.width / 2, rect.top, "#FFD13B");
+    playTone(740, 0.05, "square", 0.03);
+  }
+  setTimeout(() => el.remove(), 1100);
+}
+
+function sendDuelEmote(pid, emoji) {
+  if (!arena.duel || arena.phase !== "duel") return;
+  const now = performance.now();
+  if (now - lastEmoteAt < 280) return;
+  lastEmoteAt = now;
+  const p = arena.players.find((x) => x.id === pid);
+  const name = p ? p.name : "Khán giả";
+  spawnDuelEmote(name, emoji);
+  if (arena.kind === "online") {
+    if (net.isHost) broadcastAll({ type: "DUEL_EMOTE_SYNC", pid, name, emoji });
+    else net.hostConn?.send({ type: "DUEL_EMOTE", pid, name, emoji });
+  }
+}
+
+$("specBetLeftBtn").addEventListener("click", () => {
+  const pid = getSpectatorPidForDevice();
+  if (pid) placeDuelBet(pid, "left");
+});
+$("specBetRightBtn").addEventListener("click", () => {
+  const pid = getSpectatorPidForDevice();
+  if (pid) placeDuelBet(pid, "right");
+});
+$("specEmoteGroup").addEventListener("click", (e) => {
+  const btn = e.target.closest(".spec-emote-btn");
+  if (!btn) return;
+  const pid = getSpectatorPidForDevice() || getMyArenaId();
+  if (pid) sendDuelEmote(pid, btn.dataset.emote);
+});
 
 function renderDuelUI(d) {
   worldState.mode = "duel";
@@ -3188,6 +3428,10 @@ function renderDuelUI(d) {
   $("duelRightSvg").innerHTML = cowboyPixelSvg({ arch: pR.arch ?? 1, color: pR.color, state: "cocked", flip: true, width: 168, height: 188 });
   $("duelLeftPuff").innerHTML = "";
   $("duelRightPuff").innerHTML = "";
+  $("duelLeftBets").innerHTML = "";
+  $("duelRightBets").innerHTML = "";
+  $("duelEmoteLayer").innerHTML = "";
+  $("specBetStatus").textContent = "";
   $("duelLeftName").textContent = pL.name;
   $("duelRightName").textContent = pR.name;
   $("duelLeftChoice").textContent = d.isBonus ? "SHERIFF" : LETTERS[d.leftOpt];
@@ -3204,6 +3448,24 @@ function renderDuelUI(d) {
   $("duelCenterSub").textContent = "";
 
   const myId = getMyArenaId();
+  const specPid = getSpectatorPidForDevice();
+  const specBar = $("duelSpectatorBar");
+  if (specPid) {
+    const specPlayer = arena.players.find((p) => p.id === specPid);
+    specBar.classList.remove("hidden");
+    const isLoc = arena.kind === "local";
+    $("specRoleLabel").textContent = isLoc ? `👀 ${specPlayer?.name || "P3"}:` : "👀 KHÁN GIẢ:";
+    $("specBetLeftBtn").textContent = `${isLoc ? "[Z] " : ""}💰 $30 ${pL.name}`;
+    $("specBetRightBtn").textContent = `${isLoc ? "[M] " : ""}💰 $30 ${pR.name}`;
+    $("specBetLeftBtn").disabled = false;
+    $("specBetRightBtn").disabled = false;
+    $("specBetLeftBtn").classList.remove("picked");
+    $("specBetRightBtn").classList.remove("picked");
+  } else {
+    specBar.classList.add("hidden");
+  }
+  renderDuelCrowdBets();
+
   if (d.isBonus || arena.kind === "online" || arena.kind === "quickbot") {
     $("localDuelBtns").classList.add("hidden");
     const amDuelist = d.isBonus || (myId === d.leftId || myId === d.rightId);
@@ -3212,7 +3474,7 @@ function renderDuelUI(d) {
     btn.className = "draw-btn waiting";
     btn.disabled = false;
     btn.textContent = "⏳ GIỮ TAY SẴN SÀNG...";
-    if (!amDuelist) $("duelCenterSub").textContent = "👀 Đang xem đọ súng!";
+    if (!amDuelist) $("duelCenterSub").textContent = "🎲 ĐẶT CƯỢC & NÉM CÀ CHUA!";
   } else {
     $("duelShootBtn").classList.add("hidden");
     $("localDuelBtns").classList.remove("hidden");
@@ -3256,6 +3518,7 @@ function renderDuelUI(d) {
     if (!arena.duel || arena.duel.resolved) return;
     if (arena.duelHeartHandle) { clearInterval(arena.duelHeartHandle); arena.duelHeartHandle = null; }
     arena.duel.drawShownAt = performance.now();
+    lockSpectatorBetsUI();
     hitstopFlash();
     playTone(1046, 0.16, "square", 0.14);
     $("duelFakeoutMsg").classList.add("hidden");
@@ -3275,7 +3538,7 @@ function renderDuelUI(d) {
     }
   }, d.waitMs);
 
-  // Bot AI & timeout safety
+  // Bot AI (duelists + bot spectators) & timeout safety
   if (d.isBonus || arena.kind === "local" || arena.kind === "quickbot" || net.isHost) {
     const fighters = d.isBonus ? [pR] : [pL, pR];
     fighters.forEach((p) => {
@@ -3287,10 +3550,37 @@ function renderDuelUI(d) {
         arena.botTimers.push(t);
       }
     });
+    if (!d.isBonus) {
+      arena.players.forEach((p) => {
+        if (p.isBot && p.id !== d.leftId && p.id !== d.rightId) {
+          const betDelay = Math.min(d.waitMs - 400, 650 + Math.floor(Math.random() * 700));
+          if (betDelay > 200) {
+            arena.botTimers.push(setTimeout(() => {
+              placeDuelBet(p.id, Math.random() < 0.5 ? "left" : "right");
+            }, betDelay));
+          }
+          arena.botTimers.push(setTimeout(() => {
+            const ems = ["🔥", "🍅", "👏"];
+            sendDuelEmote(p.id, ems[Math.floor(Math.random() * ems.length)]);
+          }, 950 + Math.floor(Math.random() * 800)));
+        }
+      });
+    }
     arena.duelTimer = setTimeout(() => {
       if (arena.duel && !arena.duel.resolved) resolveActiveDuel();
     }, d.waitMs + 3400);
   }
+}
+
+function bindFastTrigger(btn, handler) {
+  btn.addEventListener("pointerdown", (e) => {
+    if (e.button !== undefined && e.button !== 0) return;
+    e.preventDefault();
+    handler();
+  });
+  btn.addEventListener("click", (e) => {
+    if (e.detail === 0) handler();
+  });
 }
 
 function submitSinglePlayerDuelShot() {
@@ -3299,7 +3589,7 @@ function submitSinglePlayerDuelShot() {
   const myId = d.isBonus ? "solo_me" : getMyArenaId();
   if (!myId || (myId !== d.leftId && myId !== d.rightId)) return;
   const foul = d.drawShownAt === 0;
-  const reactionMs = foul ? 0 : Math.max(40, Math.round(performance.now() - d.drawShownAt));
+  const reactionMs = foul ? 0 : Math.max(12, Math.round(performance.now() - d.drawShownAt));
   $("duelShootBtn").disabled = true;
   $("duelShootBtn").textContent = foul ? "💥 CƯỚP CÒ!" : "💥 KHAI HỎA!";
   if (foul) SFX.foul(); else SFX.gunshot();
@@ -3310,7 +3600,7 @@ function submitSinglePlayerDuelShot() {
     recordDuelShot(myId, { reactionMs, foul });
   }
 }
-$("duelShootBtn").addEventListener("click", submitSinglePlayerDuelShot);
+bindFastTrigger($("duelShootBtn"), submitSinglePlayerDuelShot);
 
 function submitLocalDuelShot(side) {
   if (arena.phase !== "duel" || !arena.duel || arena.duel.resolved) return;
@@ -3318,22 +3608,38 @@ function submitLocalDuelShot(side) {
   const pid = side === "left" ? d.leftId : d.rightId;
   if (d.shots[pid]) return;
   const foul = d.drawShownAt === 0;
-  const reactionMs = foul ? 0 : Math.max(40, Math.round(performance.now() - d.drawShownAt));
+  const reactionMs = foul ? 0 : Math.max(12, Math.round(performance.now() - d.drawShownAt));
   const btn = side === "left" ? $("localShootLeftBtn") : $("localShootRightBtn");
   btn.disabled = true;
   btn.textContent = foul ? "💥 CƯỚP CÒ!" : "💥 KHAI HỎA!";
   if (foul) SFX.foul(); else SFX.gunshot();
   recordDuelShot(pid, { reactionMs, foul });
 }
-$("localShootLeftBtn").addEventListener("click", () => submitLocalDuelShot("left"));
-$("localShootRightBtn").addEventListener("click", () => submitLocalDuelShot("right"));
+bindFastTrigger($("localShootLeftBtn"), () => submitLocalDuelShot("left"));
+bindFastTrigger($("localShootRightBtn"), () => submitLocalDuelShot("right"));
 
-// Instant First-Shot Kill: first valid shot OR early foul resolves the duel immediately!
+// First-Shot Kill with 90ms Online PvP ping-compensation window
 function recordDuelShot(pid, shot) {
   const d = arena.duel;
   if (!d || d.resolved || d.shots[pid]) return;
   d.shots[pid] = shot;
-  resolveActiveDuel();
+
+  const pL = d.leftPlayer || arena.players.find((p) => p.id === d.leftId);
+  const pR = d.rightPlayer || arena.players.find((p) => p.id === d.rightId);
+  const isOnlinePvP = !d.isBonus && arena.kind === "online" && net.isHost && pL && !pL.isBot && pR && !pR.isBot;
+  const bothShot = Boolean(d.shots[d.leftId] && d.shots[d.rightId]);
+
+  if (shot.foul || bothShot || !isOnlinePvP) {
+    resolveActiveDuel();
+    return;
+  }
+
+  if (!arena.duelPingHandle) {
+    arena.duelPingHandle = setTimeout(() => {
+      arena.duelPingHandle = null;
+      if (arena.duel && !arena.duel.resolved) resolveActiveDuel();
+    }, 90);
+  }
 }
 
 function resolveActiveDuel() {
@@ -3385,10 +3691,22 @@ function resolveActiveDuel() {
     if (!winPlayer.fastestMs || winShot.reactionMs < winPlayer.fastestMs) winPlayer.fastestMs = winShot.reactionMs;
   }
 
+  // Resolve Spectator $30 Quick-Bets
+  const betResults = [];
+  Object.entries(d.bets || {}).forEach(([bPid, side]) => {
+    const bp = arena.players.find((x) => x.id === bPid);
+    if (!bp) return;
+    const wonBet = (side === "left" && winnerId === d.leftId) || (side === "right" && winnerId === d.rightId);
+    const bDelta = wonBet ? 30 : -30;
+    bp.score += bDelta;
+    arena.roundBetDeltas[bPid] = (arena.roundBetDeltas[bPid] || 0) + bDelta;
+    betResults.push({ pid: bPid, name: bp.name, delta: bDelta });
+  });
+
   if (arena.kind === "online" && net.isHost) {
-    broadcastAll({ type: "DUEL_RESULT", winnerId, loserId, reason, isFoul });
+    broadcastAll({ type: "DUEL_RESULT", winnerId, loserId, reason, isFoul, betResults, players: arena.players });
   }
-  showDuelResultUI(winnerId, loserId, reason, isFoul);
+  showDuelResultUI(winnerId, loserId, reason, isFoul, betResults);
 
   if (arena.kind === "local" || arena.kind === "quickbot" || net.isHost) {
     setTimeout(() => {
@@ -3447,16 +3765,29 @@ function resolveActiveDuel() {
             }
           }
         });
+        Object.entries(arena.roundBetDeltas || {}).forEach(([pid, bd]) => {
+          deltas[pid] = (deltas[pid] || 0) + bd;
+        });
         revealArenaRound(shortSummary, deltas, bountyStealPid);
       }
     }, 1700);
   }
 }
 
-function showDuelResultUI(winnerId, loserId, reason, isFoul = false) {
+function showDuelResultUI(winnerId, loserId, reason, isFoul = false, betResults = []) {
   const d = arena.duel;
   if (d) d.resolved = true;
   clearDuelHandles();
+  lockSpectatorBetsUI();
+
+  const specPid = getSpectatorPidForDevice();
+  if (specPid && betResults.length) {
+    const myBet = betResults.find((b) => b.pid === specPid);
+    if (myBet) {
+      $("specBetStatus").textContent = myBet.delta > 0 ? `🎲 Thắng cược +$${myBet.delta}!` : `🎲 Thua cược −$${Math.abs(myBet.delta)}`;
+      if (myBet.delta > 0) setTimeout(() => SFX.coin(), 180);
+    }
+  }
 
   SFX.gunshot();
   shakeScreen("lg");
@@ -3566,6 +3897,7 @@ function startArenaRound() {
   stopArenaTimers();
   arena.phase = "question";
   arena.locks = {};
+  arena.roundBetDeltas = {};
   arena.roundRemain = arena.timePerQ;
   const q = arena.deck[arena.roundIdx];
 
@@ -3858,6 +4190,11 @@ function handleHostReceive(conn, data) {
     lockArenaAnswer(data.pid, data.optIdx);
   } else if (data.type === "DUEL_SHOT") {
     recordDuelShot(data.pid, { reactionMs: data.reactionMs, foul: data.foul });
+  } else if (data.type === "DUEL_BET") {
+    placeDuelBet(data.pid, data.side);
+  } else if (data.type === "DUEL_EMOTE") {
+    if (data.pid !== net.myId) spawnDuelEmote(data.name || "Khán giả", data.emoji);
+    broadcastAll({ type: "DUEL_EMOTE_SYNC", pid: data.pid, name: data.name, emoji: data.emoji });
   }
 }
 
@@ -3912,10 +4249,15 @@ function handleClientReceive(data) {
     renderArenaStageCowboys();
   } else if (data.type === "DUEL_START") {
     stopArenaTimers(); arena.phase = "duel"; arena.players = data.players;
-    arena.duel = { ...data.duel, fakeoutAt: data.duel.fakeoutAt || 0, drawShownAt: 0, resolved: false };
+    arena.duel = { ...data.duel, fakeoutAt: data.duel.fakeoutAt || 0, bets: data.duel.bets || {}, drawShownAt: 0, resolved: false };
     renderDuelUI(arena.duel);
+  } else if (data.type === "DUEL_BET_SYNC") {
+    if (arena.duel) { arena.duel.bets = data.bets || {}; renderDuelCrowdBets(); }
+  } else if (data.type === "DUEL_EMOTE_SYNC") {
+    if (data.pid !== net.myId) spawnDuelEmote(data.name || "Khán giả", data.emoji);
   } else if (data.type === "DUEL_RESULT") {
-    showDuelResultUI(data.winnerId, data.loserId, data.reason, Boolean(data.isFoul));
+    if (data.players) arena.players = data.players;
+    showDuelResultUI(data.winnerId, data.loserId, data.reason, Boolean(data.isFoul), data.betResults || []);
   } else if (data.type === "ROUND_REVEAL") {
     stopArenaTimers(); arena.phase = "reveal"; arena.players = data.players;
     renderRevealUI(data.summaryLine, data.deltas || {}, data.answer, data.explanation, data.bountyStealPid || null);
@@ -3979,6 +4321,7 @@ document.addEventListener("keydown", (e) => {
   const k = e.key.toLowerCase();
 
   if (arena.duel && arena.duel.isBonus && !$("duelOverlay").classList.contains("hidden")) {
+    if (e.repeat) return;
     if (k === " " || e.key === "Enter") { e.preventDefault(); submitSinglePlayerDuelShot(); }
     return;
   }
@@ -3999,9 +4342,21 @@ document.addEventListener("keydown", (e) => {
       if (["1", "2", "3", "4"].includes(k)) opts[Number(k) - 1]?.click();
       else if (["a", "b", "c", "d"].includes(k)) opts[["a", "b", "c", "d"].indexOf(k)]?.click();
     } else if (arena.phase === "duel") {
+      if (e.repeat) return;
       if (arena.kind === "local") {
         if (k === "a") submitLocalDuelShot("left");
         else if (k === "l") submitLocalDuelShot("right");
+        else {
+          const specPid = getSpectatorPidForDevice();
+          if (specPid) {
+            if (k === "z") placeDuelBet(specPid, "left");
+            else if (k === "m") placeDuelBet(specPid, "right");
+            else if (k === "c") sendDuelEmote(specPid, "🔥");
+            else if (k === "v") sendDuelEmote(specPid, "🍅");
+            else if (k === "b") sendDuelEmote(specPid, "💀");
+            else if (k === "n") sendDuelEmote(specPid, "👏");
+          }
+        }
       } else if (k === " " || e.key === "Enter") {
         e.preventDefault(); submitSinglePlayerDuelShot();
       }
